@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102f50">
+  <title>بازی آنلاین</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="profile">
+        <div class="avatar" aria-label="پروفایل Guest">
+          <img src="Picture1.jpg" alt="" />
+        </div>
+        <div class="user-name">Guest</div>
+      </div>
+      <div class="wallet" aria-label="موجودی سکه">
+        <span class="coin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f8c84b" stroke="#b9831d" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="#ffe17b" stroke="#d49b2b"/><path d="M12 5.5 14 10h4l-3.2 2.4 1.2 4.1-4-2.5-4 2.5 1.2-4.1L6.2 10h4Z" fill="#c58a1e"/></svg></span>
+        <strong id="coinBalance">۳۰۰</strong>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" aria-label="حالت بازی">
+      <div class="mode-tab active" aria-hidden="true"></div>
+    </nav>
+
+    <section class="content-panel" id="homeScreen">
+      <h1>ابعاد بازی</h1>
+      <div class="size-options" role="group" aria-label="انتخاب ابعاد بازی">
+        <button class="size-card selected" data-size="4" data-cost="25" aria-pressed="true">
+          <div class="preview preview-4" aria-hidden="true">
+            <i class="c"></i><i class="y"></i><i class="y"></i><i class="c"></i>
+            <i class="y"></i><i class="y"></i><i class="c"></i><i class="c"></i>
+            <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+            <i class="y"></i><i class="y"></i><i class="y"></i><i class="c"></i>
+          </div>
+          <div class="size-label"><span class="fee"><span class="small-coin" aria-label="سکه"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f8c84b" stroke="#b9831d" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="#ffe17b" stroke="#d49b2b"/><path d="M12 5.5 14 10h4l-3.2 2.4 1.2 4.1-4-2.5-4 2.5 1.2-4.1L6.2 10h4Z" fill="#c58a1e"/></svg></span><span>۲۵</span></span><span class="size-separator">-</span><span class="size-dim">۴ × ۴</span></div>
+        </button>
+        <button class="size-card" data-size="5" data-cost="50" aria-pressed="false">
+          <div class="preview preview-5" aria-hidden="true">
+            <i class="c"></i><i class="y"></i><i class="g"></i><i class="c"></i><i class="g"></i>
+            <i class="g"></i><i class="y"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+            <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+            <i class="g"></i><i class="g"></i><i class="c"></i><i class="g"></i><i class="c"></i>
+            <i class="y"></i><i class="y"></i><i class="g"></i><i class="y"></i><i class="g"></i>
+          </div>
+          <div class="size-label"><span class="fee"><span class="small-coin" aria-label="سکه"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f8c84b" stroke="#b9831d" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="#ffe17b" stroke="#d49b2b"/><path d="M12 5.5 14 10h4l-3.2 2.4 1.2 4.1-4-2.5-4 2.5 1.2-4.1L6.2 10h4Z" fill="#c58a1e"/></svg></span><span>۵۰</span></span><span class="size-separator">-</span><span class="size-dim">۵ × ۵</span></div>
+        </button>
+        <button class="size-card" data-size="6" data-cost="100" aria-pressed="false">
+          <div class="preview preview-6" aria-hidden="true">
+            <i class="c"></i><i class="y"></i><i class="g"></i><i class="g"></i><i class="c"></i><i class="g"></i>
+            <i class="g"></i><i class="g"></i><i class="y"></i><i class="c"></i><i class="c"></i><i class="c"></i>
+            <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="g"></i>
+            <i class="g"></i><i class="y"></i><i class="g"></i><i class="g"></i><i class="c"></i><i class="y"></i>
+            <i class="c"></i><i class="c"></i><i class="c"></i><i class="g"></i><i class="g"></i><i class="y"></i>
+            <i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="y"></i><i class="y"></i>
+          </div>
+          <div class="size-label"><span class="fee"><span class="small-coin" aria-label="سکه"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f8c84b" stroke="#b9831d" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="#ffe17b" stroke="#d49b2b"/><path d="M12 5.5 14 10h4l-3.2 2.4 1.2 4.1-4-2.5-4 2.5 1.2-4.1L6.2 10h4Z" fill="#c58a1e"/></svg></span><span>۱۰۰</span></span><span class="size-separator">-</span><span class="size-dim">۶ × ۶</span></div>
+        </button>
+      </div>
+      <div class="action-row">
+        <button class="start-button" id="startButton">شروع</button>
+      </div>
+    </section>
+
+    <section class="content-panel game-panel hidden" id="gameScreen">
+      <div class="game-top">
+        <button class="back-button" id="backButton">بازگشت</button>
+        <div class="game-status"><span id="gameSizeText">۴ × ۴</span><span id="gameCostText">ورودی: ۲۵ سکه</span></div>
+        <div class="game-score">امتیاز <strong id="score">۰</strong></div>
+      </div>
+      <p class="game-instruction" id="gameInstruction">خانه‌های زرد را پیدا کن!</p>
+      <div class="game-grid" id="gameGrid"></div>
+      <button class="restart-button" id="restartButton">شروع دوباره</button>
+    </section>
+
+    <footer class="bottom-nav">
+      <button class="nav-item" id="settingsButton" aria-label="تنظیمات">
+        <span class="nav-icon settings-nav-icon"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5-1.9-3.3-2.4.8a7.4 7.4 0 0 0-1.7-1L15 3.5h-3.8l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.4-.8L4.8 9.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5 1.9 3.3 2.4-.8a7.4 7.4 0 0 0 1.7 1l.4 2.6H15l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.4.8 1.9-3.3-2-1.5ZM13.1 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></span>
+        <span>تنظیمات</span>
+      </button>
+      <button class="nav-item" id="wheelButton" aria-label="گردونه">
+        <span class="nav-icon wheel-icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 6 32 32 53 17M32 32 57 42M32 32 16 54M32 32 7 26" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="8" fill="#b5d633" stroke="currentColor" stroke-width="3"/></svg></span>
+        <span>گردونه</span>
+      </button>
+      <button class="nav-item active-nav" id="friendsButton" aria-label="دوستان">
+        <span class="nav-icon friends-icon"><svg viewBox="0 0 64 64"><circle cx="23" cy="22" r="12" fill="#ffdfaa"/><circle cx="43" cy="23" r="11" fill="#f7c994"/><path d="M8 55c0-14 7-22 17-22s17 8 17 22" fill="#ff7378"/><path d="M33 55c0-12 5-19 13-19s13 7 13 19" fill="#48b7d0"/><path d="M11 19c1-10 8-15 15-13 7 2 10 8 9 15-5-3-8-7-9-9-4 5-9 7-15 7Z" fill="#8a674e"/><path d="M34 19c1-8 6-12 12-11 6 1 9 6 8 12-4-2-7-5-8-7-4 4-7 6-12 6Z" fill="#795d49"/></svg></span>
+        <span>دوستان</span>
+      </button>
+      <button class="nav-item" id="topPlayersButton" aria-label="نفرات برتر">
+        <span class="nav-icon top-icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="19" r="12" fill="#ffdfaa"/><path d="M19 18c0-10 7-15 14-14 8 1 12 7 11 16-6-3-9-7-10-10-4 5-9 7-15 8Z" fill="#80644b"/><path d="M7 59c1-17 10-26 25-26s24 9 25 26" fill="#27a6ce"/><path d="m22 36 10 12 10-12" fill="#fff"/><path d="M27 48h10l-3 11h-4Z" fill="#f4b52e"/><path d="M15 49 9 59h14l-3-10M49 49l-6 10h14l-3-10" fill="#e75d57"/></svg></span>
+        <span>نفرات برتر</span>
+      </button>
+      <button class="nav-item" id="shopButton" aria-label="فروشگاه">
+        <span class="nav-icon shop-icon"><svg viewBox="0 0 64 64"><path d="M9 15h8l6 31h29l6-24H20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="53" r="5" fill="currentColor"/><circle cx="48" cy="53" r="5" fill="currentColor"/><path d="M30 7h15l4 10H26Z" fill="#f8c94e" stroke="#dca52c" stroke-width="2"/><circle cx="37.5" cy="12" r="4" fill="#ffe88d"/></svg></span>
+        <span>فروشگاه</span>
+      </button>
+    </footer>
+  </main>
+
+  <div class="overlay hidden" id="dialogOverlay">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogMessage"></p>
+      <button class="dialog-ok" id="dialogOk">باشه</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
