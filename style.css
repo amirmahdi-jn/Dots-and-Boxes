@@ -342,3 +342,7 @@ body {
   position: relative;
   transform: translateY(8px);
   }
+.bottom-nav .ranking-icon img {
+  position: relative;
+  transform: translateY(-8px);
+}
