@@ -12,11 +12,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin: 0 0 18px;
+      gap: 0;
+      margin: 0 0 24px;
       direction: rtl;
-      min-height: 48px;
+      min-height: 0;
     }
+
     .online-text {
       color: #ff1010;
       font-size: clamp(29px, 7vw, 36px);
@@ -24,66 +25,13 @@
       line-height: 1.3;
       text-shadow: 0 2px 3px rgba(0,0,0,.2);
     }
-    .globe-mark {
-      position: relative;
-      display: inline-block;
-      width: 35px;
-      height: 35px;
-      flex: 0 0 35px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: radial-gradient(circle at 30% 25%, #8df5ff, #19a9e8 55%, #0755a8);
-      border: 2px solid #d9f8ff;
-      box-shadow: 0 2px 5px rgba(0,0,0,.3), inset -4px -4px 7px rgba(0,35,100,.35);
+
+    .size-options {
+      margin-top: 24px !important;
     }
-    .globe-mark::before {
-      content: "";
-      position: absolute;
-      inset: 3px 7px;
-      border-radius: 50%;
-      background: #35c879;
-      clip-path: polygon(15% 0, 80% 5%, 100% 30%, 78% 45%, 92% 65%, 65% 100%, 38% 82%, 25% 60%, 0 43%);
-      box-shadow: inset 1px 1px 3px rgba(255,255,255,.5);
-    }
-    .globe-mark::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: repeating-linear-gradient(0deg, transparent 0 9px, rgba(255,255,255,.45) 10px 11px);
-      border-left: 1px solid rgba(255,255,255,.5);
-      border-right: 1px solid rgba(255,255,255,.5);
-    }
-    .person-mark {
-      position: relative;
-      display: inline-block;
-      width: 35px;
-      height: 35px;
-      flex: 0 0 35px;
-    }
-    .person-mark::before {
-      content: "";
-      position: absolute;
-      width: 13px;
-      height: 13px;
-      top: 1px;
-      left: 11px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #fff, #b9d8ff);
-      border: 1px solid #e8f4ff;
-      box-shadow: 0 1px 3px rgba(0,0,0,.3);
-    }
-    .person-mark::after {
-      content: "";
-      position: absolute;
-      width: 27px;
-      height: 17px;
-      bottom: 1px;
-      left: 4px;
-      border-radius: 15px 15px 7px 7px;
-      background: linear-gradient(145deg, #fff, #8fc4ff);
-      border: 1px solid #e8f4ff;
-      box-shadow: 0 2px 4px rgba(0,0,0,.3);
+
+    .action-row {
+      margin-top: 24px !important;
     }
   </style>
 </head>
@@ -103,11 +51,10 @@
     </header>
 
     <section class="content-panel" id="homeScreen">
-      <div class="online-status" aria-label="آنلاین و کاربران">
-        <span class="person-mark" aria-hidden="true"></span>
+      <div class="online-status" aria-label="آنلاین">
         <strong class="online-text">آنلاین</strong>
-        <span class="globe-mark" aria-hidden="true"></span>
       </div>
+
       <div class="size-options" role="group" aria-label="انتخاب ابعاد بازی">
         <button class="size-card selected" data-size="4" data-cost="25" aria-pressed="true">
           <div class="preview preview-4" aria-hidden="true">
@@ -118,6 +65,7 @@
           </div>
           <div class="size-label"><span class="fee"><span class="small-coin" aria-label="سکه"><img src="icons/coin-gold.png" alt=""></span><span>۲۵</span></span><span class="size-separator">-</span><span class="size-dim">۴ × ۴</span></div>
         </button>
+
         <button class="size-card" data-size="5" data-cost="50" aria-pressed="false">
           <div class="preview preview-5" aria-hidden="true">
             <i class="c"></i><i class="y"></i><i class="g"></i><i class="c"></i><i class="g"></i>
@@ -128,6 +76,7 @@
           </div>
           <div class="size-label"><span class="fee"><span class="small-coin" aria-label="سکه"><img src="icons/coin-gold.png" alt=""></span><span>۵۰</span></span><span class="size-separator">-</span><span class="size-dim">۵ × ۵</span></div>
         </button>
+
         <button class="size-card" data-size="6" data-cost="100" aria-pressed="false">
           <div class="preview preview-6" aria-hidden="true">
             <i class="c"></i><i class="y"></i><i class="g"></i><i class="g"></i><i class="c"></i><i class="g"></i>
@@ -140,6 +89,7 @@
           <div class="size-label"><span class="fee"><span class="small-coin" aria-label="سکه"><img src="icons/coin-gold.png" alt=""></span><span>۱۰۰</span></span><span class="size-separator">-</span><span class="size-dim">۶ × ۶</span></div>
         </button>
       </div>
+
       <div class="action-row">
         <button class="start-button" id="startButton">شروع</button>
       </div>
@@ -148,7 +98,10 @@
     <section class="content-panel game-panel hidden" id="gameScreen">
       <div class="game-top">
         <button class="back-button" id="backButton">بازگشت</button>
-        <div class="game-status"><span id="gameSizeText">۴ × ۴</span><span id="gameCostText">ورودی: ۲۵ سکه</span></div>
+        <div class="game-status">
+          <span id="gameSizeText">۴ × ۴</span>
+          <span id="gameCostText">ورودی: ۲۵ سکه</span>
+        </div>
         <div class="game-score">امتیاز <strong id="score">۰</strong></div>
       </div>
       <p class="game-instruction" id="gameInstruction">خانه‌های زرد را پیدا کن!</p>
@@ -161,18 +114,22 @@
         <span class="nav-icon wheel-icon"><img src="icons/wheel.png" alt=""></span>
         <span>گردونه</span>
       </button>
+
       <button class="nav-item" id="friendsButton" aria-label="دوستان">
         <span class="nav-icon friends-icon"><img src="icons/friends.png" alt=""></span>
         <span>دوستان</span>
       </button>
+
       <button class="nav-item active-nav" id="homeButton" aria-label="خانه" aria-current="page">
         <span class="nav-icon home-icon"><img src="icons/home.png" alt=""></span>
         <span>خانه</span>
       </button>
+
       <button class="nav-item" id="topPlayersButton" aria-label="نفرات برتر">
         <span class="nav-icon top-icon"><img src="icons/ranking.png" alt=""></span>
         <span>نفرات برتر</span>
       </button>
+
       <button class="nav-item" id="shopButton" aria-label="فروشگاه">
         <span class="nav-icon shop-icon"><img src="icons/shop.png" alt=""></span>
         <span>فروشگاه</span>
@@ -187,6 +144,7 @@
       <button class="dialog-ok" id="dialogOk">باشه</button>
     </div>
   </div>
+
   <script src="app.js"></script>
 </body>
 </html>
