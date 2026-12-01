@@ -341,10 +341,10 @@ body {
 
 .bottom-nav .shop-icon img {
   position: relative;
-  transform: translateY(6px);
+  transform: translateY(4px);
   }
 
 .bottom-nav .ranking-icon img {
   position: relative;
-  transform: translateY(-10px);
+  transform: translateY(-12px);
 }
