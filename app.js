@@ -160,21 +160,27 @@ function showWheel() {
 function spinWheel() {
   if (wheelIsSpinning || Date.now() < wheelCooldownUntil) return;
 
-  const whitePrizes = [10, 20, 30, 40, 50];
-  const redPrizes = [60, 70, 80, 90, 100];
-  const isWhite = Math.random() < 0.7;
-  const prize = isWhite
-    ? whitePrizes[Math.floor(Math.random() * whitePrizes.length)]
-    : redPrizes[Math.floor(Math.random() * redPrizes.length)];
-  const prizePositions = {10: 0, 60: 1, 20: 2, 70: 3, 30: 4, 80: 5, 40: 6, 90: 7, 50: 8, 100: 9};
-  const targetAngle = 360 * 6 - prizePositions[prize] * 36;
+  const prizes = [10, 60, 20, 70, 30, 80, 40, 90, 50, 100];
+  const whiteIndexes = [0, 2, 4, 6, 8];
+  const redIndexes = [1, 3, 5, 7, 9];
+  const selectedGroup = Math.random() < 0.7 ? whiteIndexes : redIndexes;
+  const selectedIndex = selectedGroup[Math.floor(Math.random() * selectedGroup.length)];
+  const finalRotation = ((10 - selectedIndex) % 10) * 36;
+  const currentRotation = Number(wheelRotor.dataset.rotation || 0);
+  const currentNormalized = ((currentRotation % 360) + 360) % 360;
+  const extraRotation = (finalRotation - currentNormalized + 360) % 360;
+  const targetRotation = currentRotation + 360 * 6 + extraRotation;
 
   wheelIsSpinning = true;
   wheelSpinButton.disabled = true;
   wheelSpinButton.textContent = "در حال چرخش...";
-  wheelRotor.style.transform = `rotate(${targetAngle}deg)`;
+  wheelRotor.style.transform = `rotate(${targetRotation}deg)`;
+  wheelRotor.dataset.rotation = String(targetRotation);
 
   window.setTimeout(() => {
+    const stoppedRotation = ((targetRotation % 360) + 360) % 360;
+    const pointerIndex = Math.round((360 - stoppedRotation) / 36) % 10;
+    const prize = prizes[pointerIndex];
     balance += prize;
     balanceElement.textContent = persianDigits(balance);
     shopBalanceElement.textContent = persianDigits(balance);
@@ -184,7 +190,7 @@ function spinWheel() {
     localStorage.setItem("dotsAndBoxesWheelCooldownUntil", String(wheelCooldownUntil));
     updateWheelTimer();
     showDialog("تبریک!", `شما ${persianDigits(prize)} سکه برنده شدی.`);
-  }, 4200);
+  }, 4300);
 }
 
 wheelSpinButton.addEventListener("click", spinWheel);
