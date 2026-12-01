@@ -344,4 +344,6 @@ body {
   max-width: 58%;
   max-height: 58%;
   object-fit: contain;
+  position: relative;
+  transform: translateY(4px);
   }
