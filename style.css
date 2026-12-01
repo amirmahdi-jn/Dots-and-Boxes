@@ -339,11 +339,6 @@ body {
   transform: none;
 }
 .bottom-nav .shop-icon img {
-  width: 58%;
-  height: 58%;
-  max-width: 58%;
-  max-height: 58%;
-  object-fit: contain;
   position: relative;
-  transform: translateY(4px);
+  transform: translateY(8px);
   }
