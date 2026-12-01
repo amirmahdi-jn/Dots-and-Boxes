@@ -338,11 +338,13 @@ body {
   margin: 0;
   transform: none;
 }
+
 .bottom-nav .shop-icon img {
   position: relative;
-  transform: translateY(8px);
+  transform: translateY(6px);
   }
+
 .bottom-nav .ranking-icon img {
   position: relative;
-  transform: translateY(-8px);
+  transform: translateY(-10px);
 }
