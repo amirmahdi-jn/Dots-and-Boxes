@@ -1,3 +1,36 @@
+const userNameElement = document.getElementById("userName");
+const userNameStorageKey = "dotsAndBoxesUserName";
+
+function createUserName() {
+  const characters = "abcdefghijklmnopqrstuvwxyz0123456789";
+  let suffix = "";
+  const values = new Uint8Array(3);
+
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(values);
+    for (const value of values) suffix += characters[value % characters.length];
+  } else {
+    for (let index = 0; index < 3; index++) {
+      suffix += characters[Math.floor(Math.random() * characters.length)];
+    }
+  }
+
+  return `User.${suffix}`;
+}
+
+function loadUserName() {
+  let savedName = localStorage.getItem(userNameStorageKey);
+
+  if (!/^User\.[a-z0-9]{3}$/.test(savedName || "")) {
+    savedName = createUserName();
+    localStorage.setItem(userNameStorageKey, savedName);
+  }
+
+  userNameElement.textContent = savedName;
+}
+
+loadUserName();
+
 const sizeCards = [...document.querySelectorAll(".size-card")];
 const balanceElement = document.getElementById("coinBalance");
 const homeScreen = document.getElementById("homeScreen");
@@ -31,6 +64,7 @@ function closeDialog() {
 }
 
 dialogOk.addEventListener("click", closeDialog);
+
 overlay.addEventListener("click", event => {
   if (event.target === overlay) closeDialog();
 });
@@ -41,6 +75,7 @@ sizeCards.forEach(card => {
       item.classList.remove("selected");
       item.setAttribute("aria-pressed", "false");
     });
+
     card.classList.add("selected");
     card.setAttribute("aria-pressed", "true");
     selectedSize = Number(card.dataset.size);
@@ -53,17 +88,25 @@ function startGame() {
     showDialog("سکه کافی نیست", "برای ورود به این بازی سکه بیشتری لازم داری.");
     return;
   }
+
   balance -= selectedCost;
   balanceElement.textContent = persianDigits(balance);
+
   score = 0;
   tappedCells.clear();
   targetCells.clear();
+
   const total = selectedSize * selectedSize;
   const targetCount = Math.max(3, Math.round(total * 0.35));
-  while (targetCells.size < targetCount) targetCells.add(Math.floor(Math.random() * total));
+
+  while (targetCells.size < targetCount) {
+    targetCells.add(Math.floor(Math.random() * total));
+  }
+
   gameGrid.innerHTML = "";
   gameGrid.style.gridTemplateColumns = `repeat(${selectedSize}, minmax(0, 1fr))`;
   gameGrid.style.gridTemplateRows = `repeat(${selectedSize}, minmax(0, 1fr))`;
+
   for (let index = 0; index < total; index++) {
     const cell = document.createElement("button");
     cell.type = "button";
@@ -72,21 +115,27 @@ function startGame() {
     cell.addEventListener("click", () => tapCell(cell, index));
     gameGrid.appendChild(cell);
   }
+
   document.getElementById("gameSizeText").textContent = `${persianDigits(selectedSize)} × ${persianDigits(selectedSize)}`;
   document.getElementById("gameCostText").textContent = `ورودی: ${persianDigits(selectedCost)} سکه`;
+
   scoreElement.textContent = persianDigits(score);
   gameInstruction.textContent = "خانه‌های زرد را پیدا کن!";
+
   homeScreen.classList.add("hidden");
   gameScreen.classList.remove("hidden");
 }
 
 function tapCell(cell, index) {
   if (tappedCells.has(index)) return;
+
   tappedCells.add(index);
+
   if (targetCells.has(index)) {
     cell.classList.add("target");
     score += 1;
     scoreElement.textContent = persianDigits(score);
+
     if (score === targetCells.size) {
       gameInstruction.textContent = "آفرین! همه خانه‌ها را پیدا کردی.";
       showDialog("برنده شدی!", `همه خانه‌های هدف را پیدا کردی! امتیاز تو: ${persianDigits(score)}`);
@@ -98,10 +147,12 @@ function tapCell(cell, index) {
 }
 
 startButton.addEventListener("click", startGame);
+
 document.getElementById("backButton").addEventListener("click", () => {
   gameScreen.classList.add("hidden");
   homeScreen.classList.remove("hidden");
 });
+
 document.getElementById("restartButton").addEventListener("click", () => {
   gameScreen.classList.add("hidden");
   homeScreen.classList.remove("hidden");
@@ -111,15 +162,19 @@ document.getElementById("restartButton").addEventListener("click", () => {
 document.getElementById("settingsButton").addEventListener("click", () => {
   showDialog("تنظیمات", "نسخه فعلی آماده بازی است. تنظیمات بیشتر در نسخه بعد اضافه می‌شود.");
 });
+
 document.getElementById("wheelButton").addEventListener("click", () => {
   showDialog("گردونه", "بخش گردونه در این نسخه غیرفعال است.");
 });
+
 document.getElementById("friendsButton").addEventListener("click", () => {
   showDialog("دوستان", "بخش دوستان آنلاین انتخاب شده است.");
 });
+
 document.getElementById("topPlayersButton").addEventListener("click", () => {
   showDialog("نفرات برتر", "جدول نفرات برتر در نسخه بعد اضافه می‌شود.");
 });
+
 document.getElementById("shopButton").addEventListener("click", () => {
   showDialog("فروشگاه", "فروشگاه سکه در نسخه بعد اضافه می‌شود.");
 });
