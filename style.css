@@ -340,11 +340,21 @@ body {
 }
 
 .bottom-nav .shop-icon img {
+  width: 60%;
+  height: 60%;
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
   position: relative;
   transform: translateY(4px);
   }
 
 .bottom-nav .ranking-icon img {
+  width: 80%;
+  height: 80%;
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
   position: relative;
   transform: translateY(-12px);
 }
