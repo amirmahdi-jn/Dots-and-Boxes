@@ -1,0 +1,200 @@
+import { state } from "../state.js";
+
+state.sizeCards = [...document.querySelectorAll(".size-card")];
+state.balanceElement = document.getElementById("coinBalance");
+state.homeScreen = document.getElementById("homeScreen");
+state.gameScreen = document.getElementById("gameScreen");
+state.matchmakingScreen = document.getElementById("matchmakingScreen");
+state.sectionScreen = document.getElementById("sectionScreen");
+state.sectionTitle = document.getElementById("sectionTitle");
+state.shopScreen = document.getElementById("shopScreen");
+state.wheelScreen = document.getElementById("wheelScreen");
+state.wheelBalanceElement = document.getElementById("wheelCoinBalance");
+state.wheelTimerElement = document.getElementById("wheelTimer");
+state.wheelSpinButton = document.getElementById("wheelSpinButton");
+state.wheelRotor = document.getElementById("wheelRotor");
+state.appShell = document.querySelector(".app-shell");
+state.shopBalanceElement = document.getElementById("shopCoinBalance");
+state.startButton = document.getElementById("startButton");
+state.gameGrid = document.getElementById("gameGrid");
+state.gameInstruction = document.getElementById("gameInstruction");
+state.overlay = document.getElementById("dialogOverlay");
+state.dialogTitle = document.getElementById("dialogTitle");
+state.dialogMessage = document.getElementById("dialogMessage");
+state.dialogOk = document.getElementById("dialogOk");
+state.dialogCancel = document.getElementById("dialogCancel");
+state.dialogCancelAction = null;
+state.balance = 0;
+state.selectedSize = 4;
+state.selectedCost = 25;
+state.dotsMatch = null;
+state.dotsTimerInterval = null;
+state.dotsTurnStartedAt = 0;
+state.dotsTimeLeft = 15;
+state.wheelCooldownUntil = 0;
+state.wheelIsSpinning = false;
+state.wheelTimerInterval = null;
+state.gameBackGuardActive = false;
+state.matchmakingId = null;
+state.matchmakingPoll = null;
+state.matchPoll = null;
+state.matchChannel = null;
+state.onlineMatchId = null;
+state.onlineMatchBusy = false;
+state.localPlayerId = null;
+state.renderedChatIds = new Set();
+state.persianDigits = value => String(value).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+state.updateBalanceDisplays = function () {
+    const formattedBalance = state.persianDigits(state.balance);
+    state.balanceElement.textContent = formattedBalance;
+    state.shopBalanceElement.textContent = formattedBalance;
+    state.wheelBalanceElement.textContent = formattedBalance;
+};
+
+state.updateBalanceDisplays();
+state.showDialog = function (title, message) {
+    state.dialogTitle.textContent = title;
+    state.dialogMessage.textContent = message;
+    state.dialogOk.textContent = "باشه";
+    state.dialogCancel.classList.add("hidden");
+    state.dialogCancelAction = null;
+    state.overlay.classList.remove("hidden");
+};
+
+state.showConfirmDialog = function (title, message, onConfirm) {
+    state.dialogTitle.textContent = title;
+    state.dialogMessage.textContent = message;
+    state.dialogOk.textContent = "ترک کردن";
+    state.dialogCancel.textContent = "ادامه دادن";
+    state.dialogCancel.classList.remove("hidden");
+    state.dialogCancelAction = onConfirm;
+    state.overlay.classList.remove("hidden");
+};
+
+state.closeDialog = function () {
+    state.overlay.classList.add("hidden");
+    state.dialogCancelAction = null;
+};
+
+state.dialogOk.addEventListener("click", () => {
+    const action = state.dialogCancelAction;
+    state.closeDialog();
+    if (action)
+        action();
+});
+state.dialogCancel.addEventListener("click", state.closeDialog);
+state.overlay.addEventListener("click", event => {
+    if (event.target === state.overlay)
+        state.closeDialog();
+});
+state.sizeCards.forEach(card => {
+    card.addEventListener("click", () => {
+        state.sizeCards.forEach(item => {
+            item.classList.remove("selected");
+            item.setAttribute("aria-pressed", "false");
+        });
+        card.classList.add("selected");
+        card.setAttribute("aria-pressed", "true");
+        state.selectedSize = Number(card.dataset.size);
+        state.selectedCost = Number(card.dataset.cost);
+    });
+});
+state.showSection = function (title) {
+    state.stopDotsTimer();
+    state.matchmakingScreen.classList.add("hidden");
+    state.appShell.classList.remove("game-active");
+    state.homeScreen.classList.add("hidden");
+    state.gameScreen.classList.add("hidden");
+    state.shopScreen.classList.add("hidden");
+    state.wheelScreen.classList.add("hidden");
+    state.appShell.classList.remove("shop-open", "wheel-open");
+    state.sectionScreen.classList.remove("hidden");
+    state.sectionTitle.textContent = title;
+};
+
+state.showShop = function () {
+    state.stopDotsTimer();
+    state.matchmakingScreen.classList.add("hidden");
+    state.appShell.classList.remove("game-active", "matchmaking-active");
+    state.homeScreen.classList.add("hidden");
+    state.gameScreen.classList.add("hidden");
+    state.sectionScreen.classList.add("hidden");
+    state.wheelScreen.classList.add("hidden");
+    state.shopScreen.classList.remove("hidden");
+    state.appShell.classList.remove("wheel-open");
+    state.appShell.classList.add("shop-open");
+    state.updateBalanceDisplays();
+};
+
+state.formatWheelTime = function (milliseconds) {
+    const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return [hours, minutes, seconds].map(value => String(value).padStart(2, "0")).join(":");
+};
+
+state.updateWheelTimer = function () {
+    const remaining = state.wheelCooldownUntil - Date.now();
+    state.wheelTimerElement.textContent = state.formatWheelTime(remaining);
+    const available = remaining <= 0;
+    state.wheelSpinButton.disabled = !available || state.wheelIsSpinning;
+    state.wheelSpinButton.textContent = state.wheelIsSpinning ? "در حال چرخش..." : available ? "بچرخون" : "منتظر بمون";
+};
+
+state.showWheel = function () {
+    state.stopDotsTimer();
+    state.matchmakingScreen.classList.add("hidden");
+    state.appShell.classList.remove("game-active", "matchmaking-active");
+    state.homeScreen.classList.add("hidden");
+    state.gameScreen.classList.add("hidden");
+    state.sectionScreen.classList.add("hidden");
+    state.shopScreen.classList.add("hidden");
+    state.wheelScreen.classList.remove("hidden");
+    state.appShell.classList.remove("shop-open");
+    state.appShell.classList.add("wheel-open");
+    state.updateBalanceDisplays();
+    state.updateWheelTimer();
+    if (state.wheelTimerInterval)
+        clearInterval(state.wheelTimerInterval);
+    state.wheelTimerInterval = setInterval(state.updateWheelTimer, 1000);
+};
+
+state.spinWheel = function () {
+    if (state.wheelIsSpinning || Date.now() < state.wheelCooldownUntil)
+        return;
+    if (!state.backendReady) {
+        state.showDialog("اتصال برقرار نیست", "برای استفاده از گردونه، اتصال دیتابیس را بررسی کن.");
+        return;
+    }
+    state.wheelIsSpinning = true;
+    state.wheelSpinButton.disabled = true;
+    state.wheelSpinButton.textContent = "در حال چرخش...";
+    state.gameSupabase.rpc("claim_my_wheel_prize").then(({ data, error }) => {
+        if (error)
+            throw error;
+        const prizes = [10, 60, 20, 70, 30, 80, 40, 90, 50, 100];
+        const selectedIndex = prizes.indexOf(Number(data.prize));
+        const finalRotation = ((10 - selectedIndex) % 10) * 36;
+        const currentRotation = Number(state.wheelRotor.dataset.rotation || 0);
+        const currentNormalized = ((currentRotation % 360) + 360) % 360;
+        const extraRotation = (finalRotation - currentNormalized + 360) % 360;
+        const targetRotation = currentRotation + 360 * 6 + extraRotation;
+        state.wheelRotor.style.transform = `rotate(${targetRotation}deg)`;
+        state.wheelRotor.dataset.rotation = String(targetRotation);
+        setTimeout(() => {
+            state.balance = Number(data.coins);
+            state.wheelCooldownUntil = new Date(data.cooldown_until).getTime();
+            state.updateBalanceDisplays();
+            state.wheelIsSpinning = false;
+            state.updateWheelTimer();
+            state.showDialog("تبریک!", `شما ${state.persianDigits(data.prize)} سکه برنده شدی.`);
+        }, 4300);
+    }).catch(() => {
+        state.wheelIsSpinning = false;
+        state.updateWheelTimer();
+        state.showDialog("خطا", "دریافت جایزه انجام نشد. لطفاً اتصال دیتابیس را بررسی کن.");
+    });
+};
+
+state.wheelSpinButton.addEventListener("click", state.spinWheel);
