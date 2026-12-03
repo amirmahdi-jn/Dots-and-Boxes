@@ -13,7 +13,9 @@ state.isChatLocked = function () { return state.chatLockOwner !== null; };
 state.updateChatLockUI = function () {
     const locked = state.isChatLocked();
     const ownedByMe = locked && state.chatLockOwner === state.localPlayerId;
-    state.chatLockButton.textContent = locked ? "🔒" : "🔓";
+    state.chatLockButton.innerHTML = locked
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 9.33-2.5"/></svg>';
     state.chatLockButton.title = locked
         ? (ownedByMe ? "قفل با شماست؛ برای باز کردن بزنید" : "گفتگو توسط حریف قفل شده")
         : "قفل گفتگو";
@@ -146,6 +148,11 @@ state.submitChatInput = async function (input) {
         input.value = "";
 };
 
+const sendIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>';
+const expandIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="m8 18 4 4 4-4"/><path d="m8 6 4-4 4 4"/></svg>';
+document.getElementById("chatSendButton").innerHTML = sendIconSvg;
+document.getElementById("chatExpandedSend").innerHTML = sendIconSvg;
+document.getElementById("chatExpandButton").innerHTML = expandIconSvg;
 document.getElementById("chatSendButton").addEventListener("click", () => state.submitChatInput(state.chatMessageInput));
 state.chatMessageInput.addEventListener("keydown", event => {
     if (event.key === "Enter")
@@ -232,6 +239,66 @@ chatExpandedLayoutStyle.textContent = `
 .chat-expanded-compose {
     direction: ltr;
 }
+.chat-lock-button,
+.chat-expand-button,
+#chatExpandedScreen .chat-lock-button,
+#chatExpandedScreen .chat-expand-button {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #ef3340 !important;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+}
+.chat-expand-button,
+#chatExpandedScreen .chat-expand-button {
+    color: #20c878 !important;
+}
+.chat-lock-button svg,
+.chat-expand-button svg,
+#chatExpandedScreen .chat-lock-button svg,
+#chatExpandedScreen .chat-expand-button svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+.chat-send-button {
+    background: #0878f9 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+.chat-send-button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+#chatExpandedScreen .chat-expanded-compose #chatExpandedSend {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #0878f9 !important;
+    padding: 0 !important;
+}
+#chatExpandedScreen .chat-expanded-compose #chatExpandedSend svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+#chatExpandedScreen .chat-expanded-compose #chatExpandButton {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #20c878 !important;
+}
+#chatExpandedScreen .chat-expanded-compose #chatLockButton {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #ef3340 !important;
+}
 `;
 document.head.appendChild(chatExpandedLayoutStyle);
 
@@ -257,7 +324,7 @@ state.closeExpandedChat = function () {
         );
     }
 
-    chatExpandButton.textContent = "↕";
+    chatExpandButton.innerHTML = expandIconSvg;
     chatExpandButton.setAttribute("aria-label", "بزرگنمایی گفتگو");
     chatExpandButton.title = "نمایش گفتگو";
 };
@@ -277,7 +344,7 @@ chatExpandButton.addEventListener("click", () => {
     chatExpandedCompose.insertBefore(state.chatLockButton, chatExpandedInput);
     chatExpandedCompose.appendChild(chatExpandButton);
 
-    chatExpandButton.textContent = "↕";
+    chatExpandButton.innerHTML = expandIconSvg;
     chatExpandButton.setAttribute("aria-label", "کوچک‌نمایی گفتگو");
     chatExpandButton.title = "بازگشت به بازی";
 
