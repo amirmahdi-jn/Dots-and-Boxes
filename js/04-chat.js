@@ -8,222 +8,186 @@ state.chatMessageInput = document.getElementById("chatMessageInput");
 state.chatLockButton = document.getElementById("chatLockButton");
 state.chatExpandedScreen = document.getElementById("chatExpandedScreen");
 state.chatHistory = document.getElementById("chatHistory");
-
-const expandedHeader = state.chatExpandedScreen.querySelector(".chat-opponent-header");
-const expandedTitleHeader = state.chatExpandedScreen.querySelector(".chat-expanded-header");
-const expandedDate = document.getElementById("chatExpandedDate");
-const expandedCompose = state.chatExpandedScreen.querySelector(".chat-expanded-compose");
-const expandedBackButton = document.getElementById("chatExpandedBack");
-const expandedLockButton = document.createElement("button");
-
-expandedLockButton.id = "chatExpandedLockButton";
-expandedLockButton.type = "button";
-expandedLockButton.className = "chat-expanded-lock";
-expandedLockButton.setAttribute("aria-label", "قفل گفتگو");
-expandedLockButton.title = "قفل گفتگو";
-expandedLockButton.textContent = "🔓";
-
-expandedCompose.insertBefore(expandedBackButton, expandedCompose.firstChild);
-expandedCompose.insertBefore(expandedLockButton, document.getElementById("chatExpandedSend"));
-
-expandedHeader.remove();
-expandedTitleHeader.remove();
-expandedDate.remove();
-
-const chatVisualFix = document.createElement("style");
-
-chatVisualFix.textContent = `
-.player-one .dots-player-avatar {
-    border-color: #0878f9 !important;
-}
-
-.player-two .dots-player-avatar {
-    border-color: #f1263d !important;
-}
-
-.chat-expanded-compose {
-    direction: ltr;
-    align-items: center;
-    gap: 8px;
-    padding: 9px;
-    background: rgba(255,255,255,.09) !important;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 18px;
-    box-shadow: 0 8px 28px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.12);
-    -webkit-backdrop-filter: blur(15px) saturate(135%);
-    backdrop-filter: blur(15px) saturate(135%);
-}
-
-.chat-expanded-compose input {
-    flex: 1 1 auto;
-    min-width: 0;
-    height: 44px;
-    border: 0;
-    border-radius: 12px;
-    outline: 0;
-    background: rgba(255,255,255,.1);
-    color: #fff;
-    direction: rtl;
-    text-align: right;
-    padding: 0 12px;
-}
-
-.chat-expanded-compose button {
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 13px;
-    background: rgba(255,255,255,.14);
-    color: #fff;
-    font-size: 22px;
-}
-
-.chat-expanded-compose button:disabled {
-    opacity: .45;
-}
-
-.chat-expanded-compose #chatExpandedBack {
-    font-size: 27px;
-}
-
-.chat-expanded-compose #chatExpandedSend {
-    transform: none;
-}
-
-.chat-expanded-compose #chatExpandedLockButton {
-    font-size: 20px;
-}
-`;
-
-document.head.appendChild(chatVisualFix);
-
-state.isChatLocked = false;
-
-state.updateChatOpponentHeader = function () {};
+state.isChatLocked = function () { return state.chatLockOwner !== null; };
 
 state.updateChatLockUI = function () {
-    const locked = state.isChatLocked;
-    const ownedByMe = state.chatLockOwner === state.localPlayerId;
-
+    const locked = state.isChatLocked();
+    const ownedByMe = locked && state.chatLockOwner === state.localPlayerId;
     state.chatLockButton.textContent = locked ? "🔒" : "🔓";
     state.chatLockButton.title = locked
-        ? (ownedByMe ? "باز کردن قفل گفتگو" : "گفتگو قفل است")
-        : "قفل کردن گفتگو";
-
+        ? (ownedByMe ? "قفل با شماست؛ برای باز کردن بزنید" : "گفتگو توسط حریف قفل شده")
+        : "قفل گفتگو";
+    state.chatLockButton.disabled = locked && !ownedByMe;
     state.chatLockButton.setAttribute("aria-label", state.chatLockButton.title);
-
-    expandedLockButton.textContent = locked ? "🔒" : "🔓";
-    expandedLockButton.title = state.chatLockButton.title;
-    expandedLockButton.setAttribute("aria-label", state.chatLockButton.title);
-    expandedLockButton.disabled = locked && !ownedByMe;
-
-    state.chatMessageInput.disabled = locked && !ownedByMe;
-    document.getElementById("chatExpandedInput").disabled = locked && !ownedByMe;
+    state.chatMessageInput.disabled = locked;
+    document.getElementById("chatSendButton").disabled = locked;
+    document.getElementById("chatExpandedInput").disabled = locked;
+    document.getElementById("chatExpandedSend").disabled = locked;
+    document.getElementById("chatExpandedLockState").textContent = locked
+        ? (ownedByMe ? "گفتگو را شما قفل کرده‌اید" : "گفتگو توسط حریف قفل شده")
+        : "گفتگو باز است";
 };
 
-state.toggleChatLock = function () {
-    if (state.isChatLocked && state.chatLockOwner !== state.localPlayerId)
+state.toggleChatLock = async function () {
+    if (!state.onlineMatchId || !state.gameSupabase || !state.localPlayerId)
         return;
-
-    state.isChatLocked = !state.isChatLocked;
-    state.chatLockOwner = state.isChatLocked ? state.localPlayerId : null;
-
+    if (state.chatLockOwner && state.chatLockOwner !== state.localPlayerId)
+        return;
+    state.chatLockButton.disabled = true;
+    const { data, error } = await state.gameSupabase.rpc("toggle_dots_chat_lock", { p_match_id: state.onlineMatchId });
+    if (error) {
+        state.showDialog("قفل گفتگو", "تغییر وضعیت قفل انجام نشد. دوباره تلاش کن.");
+        state.chatLockButton.disabled = false;
+        return;
+    }
+    if (data) {
+        state.chatLockOwner = data.chat_locked_by || null;
+        if (state.dotsMatch)
+            state.dotsMatch.chatLockedBy = state.chatLockOwner;
+    }
     state.updateChatLockUI();
 };
 
 state.chatLockButton.addEventListener("click", state.toggleChatLock);
-expandedLockButton.addEventListener("click", state.toggleChatLock);
-
-state.updateChatOpponentHeader();
-
-document.getElementById("chatExpandedButton").addEventListener("click", () => {
-    state.chatExpandedScreen.classList.add("active");
-    state.updateChatOpponentHeader();
-});
-
-expandedBackButton.addEventListener("click", () => {
-    state.chatExpandedScreen.classList.remove("active");
-});
-
-document.getElementById("chatExpandedSend").addEventListener("click", () => {
-    const input = document.getElementById("chatExpandedInput");
-    const message = input.value.trim();
-
-    if (!message || state.isChatLocked)
+state.updateChatOpponentHeader = function () {
+    if (!state.dotsMatch || !state.localPlayerId)
         return;
-
-    state.sendChatMessage(message);
-    input.value = "";
-});
-
-document.getElementById("chatSendButton").addEventListener("click", () => {
-    const message = state.chatMessageInput.value.trim();
-
-    if (!message || state.isChatLocked)
+    const opponent = state.dotsMatch.players.find(player => player.id !== state.localPlayerId);
+    if (!opponent)
         return;
-
-    state.sendChatMessage(message);
-    state.chatMessageInput.value = "";
-});
-
-state.chatMessageInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        document.getElementById("chatSendButton").click();
-    }
-});
-
-document.getElementById("chatExpandedInput").addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        document.getElementById("chatExpandedSend").click();
-    }
-});
-
-state.sendChatMessage = function (message) {
-    if (!message || state.isChatLocked)
-        return;
-
-    const chatMessage = {
-        id: ++state.chatMessageSequence,
-        text: message,
-        sender: state.localPlayerId,
-        timestamp: Date.now()
-    };
-
-    state.chatMessages.push(chatMessage);
-    state.renderChatMessages();
-
-    if (state.sendMessageToOpponent)
-        state.sendMessageToOpponent(chatMessage);
+    document.getElementById("chatOpponentName").textContent = opponent.name || "بازیکن حریف";
+    document.getElementById("chatOpponentAvatar").src = opponent.avatar || "icons/profile.png";
 };
 
-state.renderChatMessages = function () {
-    state.chatLiveMessages.innerHTML = "";
-    state.chatHistory.innerHTML = "";
+state.appendChatBubble = function (container, message) {
+    const row = document.createElement("div");
+    row.className = `chat-message-row ${message.sender === 0 ? "chat-message-mine" : "chat-message-theirs"}`;
+    const bubble = document.createElement("div");
+    bubble.className = `chat-bubble ${message.sender === 0 ? "chat-mine" : "chat-theirs"}`;
+    bubble.textContent = message.text;
+    const timestamp = document.createElement("time");
+    timestamp.className = "chat-message-time";
+    timestamp.dateTime = new Date(message.time).toISOString();
+    timestamp.textContent = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(message.time));
+    row.appendChild(bubble);
+    row.appendChild(timestamp);
+    container.appendChild(row);
+    container.scrollTop = container.scrollHeight;
+};
 
-    state.chatMessages.forEach(message => {
-        const isMine = message.sender === state.localPlayerId;
-
-        const messageElement = document.createElement("div");
-        messageElement.className = isMine
-            ? "chat-message mine"
-            : "chat-message opponent";
-
-        const messageText = document.createElement("span");
-        messageText.textContent = message.text;
-
-        messageElement.appendChild(messageText);
-
-        state.chatLiveMessages.appendChild(messageElement);
-
-        const historyElement = messageElement.cloneNode(true);
-        state.chatHistory.appendChild(historyElement);
-    });
-
+state.renderOnlineChatMessage = function (row) {
+    if (!row || state.renderedChatIds.has(String(row.id)))
+        return;
+    state.renderedChatIds.add(String(row.id));
+    const sender = row.sender_id === state.localPlayerId ? 0 : 1;
+    const message = { id: row.id, sender, text: row.body, time: row.created_at };
+    state.chatMessages.push(message);
+    state.appendChatBubble(state.chatHistory, message);
+    const liveBubble = document.createElement("div");
+    liveBubble.className = `chat-bubble ${sender === 0 ? "chat-mine" : "chat-theirs"}`;
+    liveBubble.textContent = row.body;
+    liveBubble.dataset.messageId = String(row.id);
+    state.chatLiveMessages.appendChild(liveBubble);
     state.chatLiveMessages.scrollTop = state.chatLiveMessages.scrollHeight;
-    state.chatHistory.scrollTop = state.chatHistory.scrollHeight;
+    setTimeout(() => liveBubble.remove(), 5000);
 };
 
+state.loadOnlineChatHistory = async function (matchId) {
+    const { data, error } = await state.gameSupabase.from("dots_match_messages").select("*").eq("match_id", matchId).order("created_at", { ascending: true }).limit(100);
+    if (!error && data)
+        data.forEach(state.renderOnlineChatMessage);
+};
+
+state.sendChatMessage = async function (text, sender = 0) {
+    const clean = String(text || "").trim();
+    if (!clean || state.isChatLocked() || clean.length > 240 || !state.onlineMatchId)
+        return false;
+    const { error } = await state.gameSupabase.from("dots_match_messages").insert({
+        match_id: state.onlineMatchId,
+        sender_id: state.localPlayerId,
+        body: clean
+    });
+    if (error) {
+        state.showDialog("ارسال پیام ناموفق", "پیام ارسال نشد. دوباره تلاش کن.");
+        return false;
+    }
+    return true;
+};
+
+state.submitChatInput = async function (input) {
+    if (await state.sendChatMessage(input.value, 0))
+        input.value = "";
+};
+
+document.getElementById("chatSendButton").addEventListener("click", () => state.submitChatInput(state.chatMessageInput));
+state.chatMessageInput.addEventListener("keydown", event => {
+    if (event.key === "Enter")
+        state.submitChatInput(state.chatMessageInput);
+});
+document.getElementById("chatExpandedSend").addEventListener("click", () => state.submitChatInput(document.getElementById("chatExpandedInput")));
+document.getElementById("chatExpandedInput").addEventListener("keydown", event => {
+    if (event.key === "Enter")
+        state.submitChatInput(document.getElementById("chatExpandedInput"));
+});
+document.getElementById("chatExpandButton").addEventListener("click", () => {
+    document.getElementById("chatExpandedDate").textContent = new Intl.DateTimeFormat("fa-IR", { dateStyle: "full" }).format(new Date());
+    state.updateChatOpponentHeader();
+    state.chatExpandedScreen.classList.remove("hidden");
+    state.gameScreen.classList.add("chat-expanded-active");
+    document.getElementById("chatExpandedInput").focus();
+});
+document.getElementById("chatExpandedBack").addEventListener("click", () => {
+    state.chatExpandedScreen.classList.add("hidden");
+    state.gameScreen.classList.remove("chat-expanded-active");
+});
+state.leaveOnlineMatch = async function () {
+    const matchId = state.onlineMatchId;
+    state.stopDotsTimer();
+    state.stopMatchPolling();
+    if (state.matchChannel) {
+        state.gameSupabase.removeChannel(state.matchChannel);
+        state.matchChannel = null;
+    }
+    if (matchId && state.gameSupabase) {
+        const { error } = await state.gameSupabase.rpc("leave_dots_match", { p_match_id: matchId });
+        if (error)
+            state.showDialog("ترک بازی", "خروج از بازی ثبت نشد. دوباره تلاش کن.");
+    }
+    state.onlineMatchId = null;
+    state.dotsMatch = null;
+    state.chatLockOwner = null;
+    state.gameScreen.classList.add("hidden");
+    state.gameScreen.classList.remove("chat-expanded-active");
+    state.chatExpandedScreen.classList.add("hidden");
+    state.appShell.classList.remove("game-active");
+    state.showHome();
+};
+
+state.askLeaveGame = function () {
+    state.showConfirmDialog("ترک بازی؟", "می‌خواهی از بازی خارج شوی؟", state.leaveOnlineMatch);
+};
+
+window.addEventListener("popstate", () => {
+    if (state.chatExpandedScreen && !state.chatExpandedScreen.classList.contains("hidden")) {
+        state.chatExpandedScreen.classList.add("hidden");
+        state.gameScreen.classList.remove("chat-expanded-active");
+    }
+    else if (!state.gameScreen.classList.contains("hidden")) {
+        state.askLeaveGame();
+    }
+    if (!state.gameScreen.classList.contains("hidden")) {
+        history.pushState({ dotsGameGuard: true }, "", location.href);
+    }
+    else {
+        state.gameBackGuardActive = false;
+    }
+});
+window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !state.gameScreen.classList.contains("hidden") && state.chatExpandedScreen.classList.contains("hidden")) {
+        event.preventDefault();
+        state.askLeaveGame();
+    }
+});
+state.receiveDotsChatMessage = () => false;
 state.updateChatLockUI();
+state.startButton.addEventListener("click", state.startGame);
