@@ -14,8 +14,8 @@ dotsTimerStyle.textContent = `
     transform: none !important;
     transition: width .05s linear !important;
     will-change: width;
-    margin-left: auto !important;
-    margin-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
 }
 `;
 document.head.appendChild(dotsTimerStyle);
@@ -345,7 +345,7 @@ state.applyOnlineMatch = function (row) {
         });
         state.gameGrid.querySelectorAll(".dots-board-edge:not(.taken)").forEach(edge => {
             edge.disabled = state.dotsMatch.finished;
-            edge.setAttribute("aria-disabled", String(state.dotsMatch.finished));
+            edge.setAttribute("aria-disabled", String(edge.disabled));
         });
     }
     state.updateDotsHeader();
@@ -362,7 +362,9 @@ state.applyOnlineMatch = function (row) {
         const resultTitle = isDraw ? "مساوی!" : isWinner ? "پیروزی!" : "شکست!";
         const rewardLine = isWinner
             ? `+${state.persianDigits(localPrize)}`
-            : `${state.persianDigits(localPrize)}${isDraw ? "+" : "-"}`;
+            : isDraw
+                ? `${state.persianDigits(localPrize)}+`
+                : `${localPrize}-`;
         state.gameInstruction.textContent = "بازی به پایان رسید.";
         if (!state.gameScreen.dataset.resultShown) {
             state.gameScreen.dataset.resultShown = "1";
@@ -375,8 +377,9 @@ state.applyOnlineMatch = function (row) {
                 }
             });
             state.showDialog(resultTitle, rewardLine, state.showHome);
+            state.dialogOk.textContent = "برگشت به خانه";
             state.dialogMessage.classList.add("dots-result-reward");
-            state.dialogMessage.innerHTML = `<span>${rewardLine}</span><img src="icons/coin-gold.png" alt="سکه">`;
+            state.dialogMessage.innerHTML = `<span dir="ltr">${rewardLine}</span><img src="icons/coin-gold.png" alt="سکه">`;
         }
     }
     else {
@@ -395,7 +398,7 @@ state.playDotsEdge = async function (edge) {
     }
     const currentPlayerId = String(state.dotsMatch.players[state.dotsMatch.currentPlayer].id);
     if (currentPlayerId !== String(state.localPlayerId)) {
-        state.showDialog("نوبت حریف است", "برای کشیدن خط باید منتظر نوبت خودت بمانی.");
+        state.showDialog("خطا", "برای کشیدن خط باید منتظر نوبت خودت بمانی.");
         return;
     }
 
