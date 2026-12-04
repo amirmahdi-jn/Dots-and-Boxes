@@ -1,0 +1,69 @@
+.online-status {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  direction: rtl;
+  min-height: 0;
+}
+
+.online-text {
+  color: #ff1010;
+  font-size: clamp(29px, 7vw, 36px);
+  font-weight: 900;
+  line-height: 1.3;
+  text-shadow: 0 2px 3px rgba(0,0,0,.2);
+}
+
+.size-options {
+  margin-top: 24px !important;
+}
+
+.action-row {
+  margin-top: 24px !important;
+}
+
+.section-screen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.section-screen h1 {
+  margin: 0;
+  text-align: center;
+}
+
+.dots-result-reward {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  direction: ltr !important;
+  font-size: clamp(25px, 7vw, 34px) !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+}
+
+.dots-result-reward img {
+  width: 34px !important;
+  height: 34px !important;
+  object-fit: contain !important;
+}
+
+.dots-player-hearts {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+
+
+/* Online game dialog, timer direction, and expand control fixes */
+.dots-timer-track { direction: ltr !important; }
+.dots-timer-fill { direction: ltr !important; margin-left: 0 !important; margin-right: auto !important; transform: none !important; }
+#dialogCancel { background: #20a653 !important; color: #fff !important; }
+#chatExpandButton, #chatExpandedScreen #chatExpandButton { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
