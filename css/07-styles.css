@@ -262,8 +262,8 @@
 }
 
 .shop-screen .shop-contact {
-  width: calc(100% - 22px);
-  max-width: 568px;
+  width: calc(100% - 70px);
+  max-width: 400px;
   min-width: 0;
   flex: 0 0 auto;
   align-self: center;
