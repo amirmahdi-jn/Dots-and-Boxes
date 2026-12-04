@@ -60,3 +60,34 @@
   justify-content: center !important;
   gap: 4px !important;
 }
+
+.dots-timer-track {
+  direction: ltr !important;
+}
+
+.dots-timer-fill {
+  direction: ltr !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  transition: width .05s linear !important;
+}
+
+.chat-expand-button {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.app-shell.game-active .game-chat-bar {
+  flex: 0 0 58px !important;
+  width: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  border: 1px solid rgba(255,255,255,.09) !important;
+}
