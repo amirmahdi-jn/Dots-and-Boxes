@@ -4,7 +4,6 @@
   .matchmaking-player strong { min-height: 44px; }
 }
 
-
 .matchmaking-screen {
   background: #071522 !important;
   justify-content: center !important;
@@ -38,9 +37,7 @@
 }
 .matchmaking-bottom button:active { box-shadow: 0 3px 0 #791326 !important; }
 
-
 .dots-game-center { transform: translateY(12px); }
-
 
 .chat-opponent-header {
   flex: 0 0 88px;
@@ -128,7 +125,6 @@
   .chat-status-lights i { width: 14px; height: 14px; }
 }
 
-
 .app-shell.game-active .dots-game-board-wrap {
   transform: translateY(28px) !important;
   flex: 1 1 0 !important;
@@ -206,7 +202,6 @@
   }
 }
 
-
 .dots-board-dot {
   width: clamp(11px, 2.8vw, 16px) !important;
   height: clamp(11px, 2.8vw, 16px) !important;
@@ -234,22 +229,22 @@
 }
 
 .app-shell.game-active .dots-board-edge.line-guest.edge-h::before {
-  background: repeating-linear-gradient(90deg, #0878f9 0 20%, transparent 20% 30%) !important;
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,.2));
-}
-
-.app-shell.game-active .dots-board-edge.line-host.edge-h::before {
   background: repeating-linear-gradient(90deg, #f1263d 0 20%, transparent 20% 30%) !important;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.2));
 }
 
+.app-shell.game-active .dots-board-edge.line-host.edge-h::before {
+  background: repeating-linear-gradient(90deg, #0878f9 0 20%, transparent 20% 30%) !important;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.2));
+}
+
 .app-shell.game-active .dots-board-edge.line-guest.edge-v::before {
-  background: repeating-linear-gradient(180deg, #0878f9 0 20%, transparent 20% 30%) !important;
+  background: repeating-linear-gradient(180deg, #f1263d 0 20%, transparent 20% 30%) !important;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.2));
 }
 
 .app-shell.game-active .dots-board-edge.line-host.edge-v::before {
-  background: repeating-linear-gradient(180deg, #f1263d 0 20%, transparent 20% 30%) !important;
+  background: repeating-linear-gradient(180deg, #0878f9 0 20%, transparent 20% 30%) !important;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.2));
 }
 
@@ -274,11 +269,11 @@
 }
 
 .app-shell.game-active .dots-board-box.claimed-guest::after {
-  background: #0878f9;
+  background: #f1263d;
 }
 
 .app-shell.game-active .dots-board-box.claimed-host::after {
-  background: #f1263d;
+  background: #0878f9;
 }
 
 .online-text {
@@ -398,19 +393,19 @@
 }
 
 .app-shell.game-active .dots-board-edge.line-guest.edge-h::before {
-  background: repeating-linear-gradient(90deg, #0878f9 0 15px, transparent 15px 23px) !important;
-}
-
-.app-shell.game-active .dots-board-edge.line-host.edge-h::before {
   background: repeating-linear-gradient(90deg, #f1263d 0 15px, transparent 15px 23px) !important;
 }
 
+.app-shell.game-active .dots-board-edge.line-host.edge-h::before {
+  background: repeating-linear-gradient(90deg, #0878f9 0 15px, transparent 15px 23px) !important;
+}
+
 .app-shell.game-active .dots-board-edge.line-guest.edge-v::before {
-  background: repeating-linear-gradient(180deg, #0878f9 0 15px, transparent 15px 23px) !important;
+  background: repeating-linear-gradient(180deg, #f1263d 0 15px, transparent 15px 23px) !important;
 }
 
 .app-shell.game-active .dots-board-edge.line-host.edge-v::before {
-  background: repeating-linear-gradient(180deg, #f1263d 0 15px, transparent 15px 23px) !important;
+  background: repeating-linear-gradient(180deg, #0878f9 0 15px, transparent 15px 23px) !important;
 }
 
 .app-shell.game-active .dots-board-box.claimed-guest,
@@ -435,16 +430,25 @@
 }
 
 .app-shell.game-active .dots-board-box.claimed-guest::after {
-  background: #0878f9 !important;
-}
-
-.app-shell.game-active .dots-board-box.claimed-host::after {
   background: #f1263d !important;
 }
 
-#cancelMatchmakingButton { background: #ef293d !important; color: #fff !important; border-color: #ef293d !important; box-shadow: none !important; transform: none !important; }
-#cancelMatchmakingButton:active { background: #d91f34 !important; transform: scale(.98) !important; box-shadow: none !important; }
+.app-shell.game-active .dots-board-box.claimed-host::after {
+  background: #0878f9 !important;
+}
 
+#cancelMatchmakingButton {
+  background: #ef293d !important;
+  color: #fff !important;
+  border-color: #ef293d !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#cancelMatchmakingButton:active {
+  background: #d91f34 !important;
+  transform: scale(.98) !important;
+  box-shadow: none !important;
+}
 
 .shop-screen .shop-products {
   flex: 1 1 0;
@@ -496,4 +500,4 @@
   white-space: normal;
   overflow-wrap: anywhere;
   text-shadow: 0 1px 2px #000;
-}
+                         }
