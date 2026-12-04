@@ -97,7 +97,7 @@ state.renderOnlineChatMessage = function (row) {
     if (!row || state.renderedChatIds.has(String(row.id)))
         return;
     state.renderedChatIds.add(String(row.id));
-    const sender = row.sender_id === state.localPlayerId ? 0 : 1;
+    const sender = String(row.sender_id) === String(state.localPlayerId) ? 0 : 1;
     const message = { id: row.id, sender, text: row.body, time: row.created_at };
     state.chatMessages.push(message);
     state.appendChatBubble(state.chatHistory, message);
@@ -222,7 +222,7 @@ chatExpandedLayoutStyle.textContent = `
     justify-content: flex-start !important;
 }
 .chat-message-theirs {
-    flex-direction: row-reverse !important;
+    flex-direction: row !important;
     justify-content: flex-start !important;
 }
 .chat-message-row .chat-mine {
@@ -382,6 +382,76 @@ chatExpandedLayoutStyle.textContent = `
     width: 24px !important;
     height: 24px !important;
     stroke: #20df62 !important;
+}
+.chat-message-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 8px !important;
+}
+.chat-message-row.chat-message-mine {
+    direction: ltr !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-start !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+.chat-message-row.chat-message-theirs {
+    direction: ltr !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+.chat-message-row .chat-mine {
+    border-bottom-left-radius: 13px !important;
+    border-bottom-right-radius: 3px !important;
+}
+.chat-message-row .chat-theirs {
+    border-bottom-right-radius: 13px !important;
+    border-bottom-left-radius: 3px !important;
+}
+.chat-live-messages .chat-message-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+.chat-live-messages .chat-message-mine {
+    direction: ltr !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-start !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+.chat-live-messages .chat-message-theirs {
+    direction: ltr !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+#chatLockButton,
+#chatExpandedScreen #chatLockButton {
+    color: #f1263d !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+#chatLockButton svg,
+#chatExpandedScreen #chatLockButton svg {
+    stroke: #f1263d !important;
+}
+#chatExpandButton,
+#chatExpandedScreen #chatExpandButton {
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 }
 `;
 document.head.appendChild(chatExpandedLayoutStyle);
