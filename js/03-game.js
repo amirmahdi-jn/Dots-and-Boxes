@@ -2,6 +2,23 @@ import { state } from "../state.js";
 
 state.DOTS_TURN_SECONDS = 15;
 state.DOTS_PLAYER_COLORS = ["#f1263d", "#0878f9"];
+const dotsTimerStyle = document.createElement("style");
+dotsTimerStyle.textContent = `
+.dots-timer-track {
+    direction: ltr !important;
+    overflow: hidden !important;
+}
+.dots-timer-fill {
+    width: 100%;
+    max-width: 100%;
+    transform: none !important;
+    transition: width .1s linear !important;
+    will-change: width;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+`;
+document.head.appendChild(dotsTimerStyle);
 state.stopDotsTimer = function () {
     if (state.dotsTimerInterval) {
         clearInterval(state.dotsTimerInterval);
@@ -174,22 +191,47 @@ state.updateDotsTimer = function () {
         return;
     const elapsed = Math.max(0, (Date.now() - state.dotsMatch.turnStartedAt) / 1000);
     state.dotsTimeLeft = Math.max(0, state.DOTS_TURN_SECONDS - elapsed);
-    const percent = (state.dotsTimeLeft / state.DOTS_TURN_SECONDS) * 100;
-    document.getElementById("dotsTimerFill").style.width = `${percent}%`;
+    const percent = Math.max(0, Math.min(100, (state.dotsTimeLeft / state.DOTS_TURN_SECONDS) * 100));
+    const timerFill = document.getElementById("dotsTimerFill");
+    timerFill.style.direction = "ltr";
+    timerFill.style.transform = "none";
+    timerFill.style.width = `${percent}%`;
+    timerFill.style.marginLeft = "0";
+    timerFill.style.marginRight = "auto";
     document.getElementById("dotsTimerText").textContent = state.persianDigits(Math.ceil(state.dotsTimeLeft));
-    if (state.dotsTimeLeft <= 0 && !state.onlineMatchBusy && state.onlineMatchId) {
+    const turnKey = String(state.dotsMatch.turnStartedAt);
+    if (state.dotsTimeLeft <= 0 && !state.onlineMatchBusy && state.onlineMatchId && state.expiringTurnStartedAt !== turnKey) {
         state.onlineMatchBusy = true;
+        state.expiringTurnStartedAt = turnKey;
         state.gameSupabase.rpc("expire_dots_turn", { p_match_id: state.onlineMatchId })
-            .then(({ data, error }) => { if (!error && data)
-            state.applyOnlineMatch(data); })
-            .finally(() => { state.onlineMatchBusy = false; });
+            .then(({ data, error }) => {
+                if (!error && data) {
+                    state.applyOnlineMatch(data);
+                } else {
+                    state.expiringTurnStartedAt = null;
+                }
+            })
+            .catch(() => {
+                state.expiringTurnStartedAt = null;
+            })
+            .finally(() => {
+                state.onlineMatchBusy = false;
+            });
     }
 };
 
 state.resetDotsTimer = function () {
-    state.updateDotsTimer();
     state.stopDotsTimer();
-    state.dotsTimerInterval = setInterval(state.updateDotsTimer, 150);
+    const timerFill = document.getElementById("dotsTimerFill");
+    timerFill.style.transition = "none";
+    timerFill.style.width = "100%";
+    timerFill.style.transform = "none";
+    timerFill.style.marginLeft = "0";
+    timerFill.style.marginRight = "auto";
+    timerFill.offsetWidth;
+    timerFill.style.transition = "width .1s linear";
+    state.updateDotsTimer();
+    state.dotsTimerInterval = setInterval(state.updateDotsTimer, 100);
 };
 
 state.startDotsTurn = function () {
@@ -204,81 +246,101 @@ state.renderDotsBoard = function () {
     const tracks = `repeat(${trackCount}, minmax(0, 1fr))`;
     state.gameGrid.style.gridTemplateColumns = tracks;
     state.gameGrid.style.gridTemplateRows = tracks;
-
     for (let row = 0; row < trackCount; row++) {
-        for (let col = 0; col < trackCount; col++) {
-            if (row % 2 === 0 && col % 2 === 0) {
+        for (let column = 0; column < trackCount; column++) {
+            if (row % 2 === 0 && column % 2 === 0) {
                 const dot = document.createElement("span");
                 dot.className = "dots-board-dot";
+                dot.setAttribute("aria-hidden", "true");
                 state.gameGrid.appendChild(dot);
             }
-            else if (row % 2 === 0 || col % 2 === 0) {
-                const edge = document.createElement("button");
-                edge.type = "button";
-                edge.className = `dots-board-edge ${row % 2 === 0 ? "edge-h" : "edge-v"}`;
-                edge.dataset.edge = `${row}-${col}`;
-                edge.setAttribute("aria-label", "انتخاب خط");
-                edge.disabled = state.dotsMatch.finished;
-                edge.addEventListener("click", () => state.playDotsEdge(edge));
-                state.gameGrid.appendChild(edge);
+            else if (row % 2 === 0 && column % 2 === 1) {
+                state.createDotsEdge("h", row / 2, (column - 1) / 2);
+            }
+            else if (row % 2 === 1 && column % 2 === 0) {
+                state.createDotsEdge("v", (row - 1) / 2, column / 2);
             }
             else {
-                const box = document.createElement("span");
+                const box = document.createElement("div");
                 box.className = "dots-board-box";
+                box.dataset.box = `${(row - 1) / 2}-${(column - 1) / 2}`;
                 state.gameGrid.appendChild(box);
             }
         }
     }
-
-    Object.entries(state.dotsMatch.edges || {}).forEach(([key, owner]) => {
+    Object.entries(state.dotsMatch.edges).forEach(([key, owner]) => {
         const edge = state.gameGrid.querySelector(`[data-edge="${key}"]`);
-        if (!edge) return;
+        if (!edge)
+            return;
         const isGuestOwner = owner === state.dotsMatch.players[0].id;
         edge.classList.add("taken", isGuestOwner ? "line-guest" : "line-host");
-        edge.disabled = state.dotsMatch.finished;
+        edge.disabled = true;
     });
-
-    Object.entries(state.dotsMatch.boxes || {}).forEach(([key, owner]) => {
-        const box = state.gameGrid.children[Number(key)];
-        if (box) {
-            box.classList.add(owner === state.dotsMatch.players[0].id ? "claimed-guest" : "claimed-host");
-        }
+    Object.entries(state.dotsMatch.boxes).forEach(([key, owner]) => {
+        const box = state.gameGrid.querySelector(`[data-box="${key}"]`);
+        if (!box)
+            return;
+        box.classList.add(owner === state.dotsMatch.players[0].id ? "claimed-guest" : "claimed-host");
+    });
+    state.gameGrid.querySelectorAll(".dots-board-edge:not(.taken)").forEach(edge => {
+        edge.disabled = state.dotsMatch.finished;
+        edge.setAttribute("aria-disabled", String(state.dotsMatch.finished));
     });
 };
 
-state.applyOnlineMatch = function (row) {
-    if (!row)
+state.gameGrid.addEventListener("click", event => {
+    const edge = event.target.closest(".dots-board-edge");
+    if (!edge || !state.gameGrid.contains(edge))
         return;
+    state.playDotsEdge(edge);
+});
+
+state.createDotsEdge = function (direction, row, column) {
+    const edge = document.createElement("button");
+    edge.type = "button";
+    edge.className = `dots-board-edge edge-${direction}`;
+    edge.dataset.edge = `${direction}-${row}-${column}`;
+    edge.setAttribute("aria-label", "کشیدن خط");
+    state.gameGrid.appendChild(edge);
+};
+
+state.applyOnlineMatch = function (row) {
+    if (!row || row.id !== state.onlineMatchId)
+        return;
+    const oldTurn = state.dotsMatch?.turnStartedAt;
     const guestId = row.guest_id;
     const hostId = row.host_id;
     const guest = { id: guestId, name: row.guest_name || "میهمان", avatar: row.guest_avatar_url, score: Number(row.guest_score || 0), chances: Number(row.guest_chances ?? 3) };
     const host = { id: hostId, name: row.host_name || "میزبان", avatar: row.host_avatar_url, score: Number(row.host_score || 0), chances: Number(row.host_chances ?? 3) };
+    const turnStartedAt = new Date(row.turn_started_at || Date.now()).getTime();
     state.dotsMatch = {
         id: row.id,
-        size: Number(row.board_size || 4),
-        status: row.status,
-        finished: row.status === "finished",
+        size: row.size,
         currentPlayer: row.current_player_id === guestId ? 0 : 1,
-        currentPlayerId: row.current_player_id,
-        turnStartedAt: new Date(row.turn_started_at || Date.now()).getTime(),
+        finished: row.status === "finished",
         edges: row.edges || {},
         boxes: row.boxes || {},
         players: [guest, host],
-        entryFee: Number(row.entry_fee || 0),
+        turnStartedAt,
         chatLockedBy: row.chat_locked_by || null
     };
     state.chatLockOwner = state.dotsMatch.chatLockedBy;
     state.updateChatLockUI();
-    if (!state.gameGrid.children.length || state.gameGrid.children.length !== (state.dotsMatch.size * 2 + 1) ** 2)
+    if (oldTurn !== turnStartedAt || !state.gameGrid.children.length)
         state.renderDotsBoard();
     else {
         Object.entries(state.dotsMatch.edges).forEach(([key, owner]) => {
             const edge = state.gameGrid.querySelector(`[data-edge="${key}"]`);
-            if (!edge) return;
+            if (!edge)
+                return;
             const isGuestOwner = owner === state.dotsMatch.players[0].id;
             edge.classList.add("taken", isGuestOwner ? "line-guest" : "line-host");
-            edge.disabled = state.dotsMatch.finished;
-            edge.setAttribute("aria-disabled", String(state.dotsMatch.finished));
+            edge.disabled = true;
+        });
+        Object.entries(state.dotsMatch.boxes).forEach(([key, owner]) => {
+            const box = state.gameGrid.querySelector(`[data-box="${key}"]`);
+            if (box)
+                box.classList.add(owner === state.dotsMatch.players[0].id ? "claimed-guest" : "claimed-host");
         });
         state.gameGrid.querySelectorAll(".dots-board-edge:not(.taken)").forEach(edge => {
             edge.disabled = state.dotsMatch.finished;
