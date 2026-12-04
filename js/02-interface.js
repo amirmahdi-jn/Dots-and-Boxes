@@ -60,7 +60,7 @@ state.showDialog = function (title, message, onOk = null) {
     state.dialogTitle.textContent = title;
     state.dialogMessage.textContent = message;
     state.dialogMessage.style.whiteSpace = "pre-line";
-    state.dialogOk.textContent = "باشه";
+    state.dialogOk.textContent = ["پیروزی!", "شکست!", "مساوی!"].includes(title) ? "برگشت به خانه" : "باشه";
     state.dialogOk.style.background = "#c58bff";
     state.dialogCancel.style.background = "#276b43";
     state.dialogCancel.classList.add("hidden");
