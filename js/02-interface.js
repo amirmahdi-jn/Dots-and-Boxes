@@ -62,7 +62,7 @@ state.showDialog = function (title, message, onOk = null) {
     state.dialogMessage.style.whiteSpace = "pre-line";
     state.dialogMessage.style.textAlign = "";
     state.dialogOk.textContent = "باشه";
-    state.dialogOk.style.background = "#c58bff";
+    state.dialogOk.style.removeProperty("background");
     state.dialogCancel.style.background = "#276b43";
     state.dialogCancel.classList.add("hidden");
     state.dialogCancelAction = null;
@@ -76,7 +76,7 @@ state.showConfirmDialog = function (title, message, onConfirm) {
     state.dialogMessage.style.whiteSpace = "pre-line";
     state.dialogMessage.style.textAlign = "";
     state.dialogOk.textContent = "ترک کردن";
-    state.dialogOk.style.background = "#c92f43";
+    state.dialogOk.style.setProperty("background", "#c92f43", "important");
     state.dialogCancel.textContent = "ادامه دادن";
     state.dialogCancel.style.background = "#276b43";
     state.dialogCancel.classList.remove("hidden");
@@ -84,7 +84,6 @@ state.showConfirmDialog = function (title, message, onConfirm) {
     state.dialogOkAction = onConfirm;
     state.overlay.classList.remove("hidden");
 };
-
 
 state.showProfileRequiredDialog = function () {
     if (!state.isProfileComplete() && !state.overlay.classList.contains("hidden") && state.dialogTitle.textContent === "توجه")
