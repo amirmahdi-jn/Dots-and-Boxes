@@ -20,6 +20,7 @@ state.navigation = [
     { id: "topPlayersButton", title: "نفرات برتر" },
     { id: "shopButton", title: "فروشگاه" }
 ];
+
 state.navigation.forEach(item => {
     const button = document.getElementById(item.id);
     button.addEventListener("click", () => {
@@ -39,40 +40,63 @@ state.navigation.forEach(item => {
         state.showSection(item.title);
     });
 });
+
 document.getElementById("shopBackButton").addEventListener("click", () => {
     state.setActiveNav(document.getElementById("homeButton"));
     state.showHome();
 });
+
 document.getElementById("wheelBackButton").addEventListener("click", () => {
     state.setActiveNav(document.getElementById("homeButton"));
     state.showHome();
 });
+
 state.initializeSupabaseGame = async function () {
     if (!state.gameSupabase) {
         state.showDialog("تنظیمات دیتابیس", "آدرس پروژه و کلید عمومی Supabase را در فایل supabase-config.js وارد کن.");
         return;
     }
+
     try {
         let { data: sessionData, error: sessionError } = await state.gameSupabase.auth.getSession();
+
         if (sessionError)
             throw sessionError;
+
         if (!sessionData.session) {
             const { error } = await state.gameSupabase.auth.signInAnonymously();
+
             if (error)
                 throw error;
         }
+
         const { data: userData, error: userError } = await state.gameSupabase.auth.getUser();
+
         if (userError || !userData.user)
             throw userError || new Error("No user session");
+
         const { data: profile, error: profileError } = await state.gameSupabase.rpc("get_or_create_my_profile_unique");
+
         if (profileError)
             throw profileError;
+
         state.applyProfile(profile);
         state.backendReady = true;
-    }
-    catch (error) {
+
+    } catch (error) {
         state.backendReady = false;
-        state.showDialog("خطا در اتصال", "اتصال به Supabase انجام نشد. تنظیمات پروژه، ورود ناشناس و فایل SQL را بررسی کن.");
+
+        console.error("SUPABASE ERROR:", error);
+
+        const errorMessage = error?.message || String(error);
+        const errorCode = error?.code ? `\nCode: ${error.code}` : "";
+        const errorDetails = error?.details ? `\nDetails: ${error.details}` : "";
+        const errorHint = error?.hint ? `\nHint: ${error.hint}` : "";
+
+        state.showDialog(
+            "خطا در اتصال",
+            `${errorMessage}${errorCode}${errorDetails}${errorHint}`
+        );
     }
 };
 
