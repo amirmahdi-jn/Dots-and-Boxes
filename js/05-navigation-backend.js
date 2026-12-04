@@ -1,0 +1,103 @@
+import { state } from "../state.js";
+
+state.navItems = [...document.querySelectorAll(".nav-item")];
+state.setActiveNav = function (activeItem) {
+    state.navItems.forEach(item => {
+        item.classList.toggle("active-nav", item === activeItem);
+        if (item === activeItem) {
+            item.setAttribute("aria-current", "page");
+        }
+        else {
+            item.removeAttribute("aria-current");
+        }
+    });
+};
+
+state.navigation = [
+    { id: "wheelButton", title: "گردونه" },
+    { id: "friendsButton", title: "دوستان" },
+    { id: "homeButton", title: "خانه" },
+    { id: "topPlayersButton", title: "نفرات برتر" },
+    { id: "shopButton", title: "فروشگاه" }
+];
+
+state.navigation.forEach(item => {
+    const button = document.getElementById(item.id);
+    button.addEventListener("click", () => {
+        state.setActiveNav(button);
+        if (item.id === "homeButton") {
+            state.showHome();
+            return;
+        }
+        if (item.id === "shopButton") {
+            state.showShop();
+            return;
+        }
+        if (item.id === "wheelButton") {
+            state.showWheel();
+            return;
+        }
+        state.showSection(item.title);
+    });
+});
+
+document.getElementById("shopBackButton").addEventListener("click", () => {
+    state.setActiveNav(document.getElementById("homeButton"));
+    state.showHome();
+});
+
+document.getElementById("wheelBackButton").addEventListener("click", () => {
+    state.setActiveNav(document.getElementById("homeButton"));
+    state.showHome();
+});
+
+state.initializeSupabaseGame = async function () {
+    if (!state.gameSupabase) {
+        state.showDialog("تنظیمات دیتابیس", "آدرس پروژه و کلید عمومی Supabase را در فایل supabase-config.js وارد کن.");
+        return;
+    }
+
+    try {
+        let { data: sessionData, error: sessionError } = await state.gameSupabase.auth.getSession();
+
+        if (sessionError)
+            throw sessionError;
+
+        if (!sessionData.session) {
+            const { error } = await state.gameSupabase.auth.signInAnonymously();
+
+            if (error)
+                throw error;
+        }
+
+        const { data: userData, error: userError } = await state.gameSupabase.auth.getUser();
+
+        if (userError || !userData.user)
+            throw userError || new Error("No user session");
+
+        const { data: profile, error: profileError } = await state.gameSupabase.rpc("get_or_create_my_profile_unique");
+
+        if (profileError)
+            throw profileError;
+
+        state.applyProfile(profile);
+        state.backendReady = true;
+
+    } catch (error) {
+        state.backendReady = false;
+
+        console.error("SUPABASE ERROR:", error);
+
+        const errorMessage = error?.message || String(error);
+        const errorCode = error?.code ? `\nCode: ${error.code}` : "";
+        const errorDetails = error?.details ? `\nDetails: ${error.details}` : "";
+        const errorHint = error?.hint ? `\nHint: ${error.hint}` : "";
+
+        state.showDialog(
+            "خطا در اتصال",
+            `${errorMessage}${errorCode}${errorDetails}${errorHint}`
+        );
+    }
+};
+
+state.initializeSupabaseGame();
