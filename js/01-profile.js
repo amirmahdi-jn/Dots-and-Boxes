@@ -9,27 +9,32 @@ state.profileAvatarImage = document.getElementById("profileAvatarImage");
 state.headerAvatarImage = document.getElementById("headerAvatarImage");
 state.currentProfile = null;
 state.backendReady = false;
+state.userNameElement.textContent = "User";
+state.profileNameInput.value = "User";
+state.profileDisplayName.textContent = "User";
 state.createUserName = function () {
-    const characters = "abcdefghijklmnopqrstuvwxyz0123456789";
-    let suffix = "";
-    const values = new Uint8Array(3);
-    if (crypto && crypto.getRandomValues) {
-        crypto.getRandomValues(values);
-        for (const value of values)
-            suffix += characters[value % characters.length];
-    }
-    else {
-        for (let index = 0; index < 3; index++)
-            suffix += characters[Math.floor(Math.random() * characters.length)];
-    }
-    return `User.${suffix}`;
+    return "User";
+};
+
+state.isProfileComplete = function () {
+    const profile = state.currentProfile;
+    if (!profile)
+        return false;
+    const username = String(profile.username || "").trim();
+    const isDefaultName = /^User(?:\.[A-Za-z0-9]+)?$/.test(username);
+    const hasValidName = /^[A-Za-z0-9.]{3,10}$/.test(username) && !isDefaultName;
+    const avatar = String(profile.avatar_url || "").trim();
+    const hasAvatar = Boolean(avatar && avatar !== "icons/profile.png");
+    return hasValidName && hasAvatar;
 };
 
 state.applyProfile = function (profile) {
-    state.currentProfile = profile;
-    state.userNameElement.textContent = profile.username;
-    state.profileNameInput.value = profile.username;
-    state.profileDisplayName.textContent = profile.username;
+    const storedName = String(profile.username || "").trim();
+    const isDefaultName = /^User(?:\.[A-Za-z0-9]+)?$/.test(storedName);
+    state.currentProfile = { ...profile, username: isDefaultName ? "User" : storedName };
+    state.userNameElement.textContent = state.currentProfile.username;
+    state.profileNameInput.value = state.currentProfile.username;
+    state.profileDisplayName.textContent = state.currentProfile.username;
     if (profile.avatar_url) {
         state.profileAvatarImage.src = profile.avatar_url;
         state.headerAvatarImage.src = profile.avatar_url;
@@ -85,6 +90,12 @@ state.profileOverlay.addEventListener("click", event => {
     if (event.target === state.profileOverlay)
         state.closeProfile();
 });
+state.profileNameInput.maxLength = 10;
+state.profileNameInput.minLength = 3;
+state.profileNameInput.pattern = "[A-Za-z0-9.]{3,10}";
+state.profileNameInput.addEventListener("input", () => {
+    state.profileNameInput.value = state.profileNameInput.value.replace(/[^A-Za-z0-9.]/g, "").slice(0, 10);
+});
 document.getElementById("profileCameraButton").addEventListener("click", () => {
     document.getElementById("profileImageInput").click();
 });
@@ -129,8 +140,8 @@ document.getElementById("profileNameEditButton").addEventListener("click", () =>
 });
 document.getElementById("profileNameSaveButton").addEventListener("click", async () => {
     const newName = state.profileNameInput.value.trim();
-    if (!newName || newName.length > 24) {
-        state.showDialog("نام نامعتبر", "نام کاربری نمی‌تواند خالی باشد.");
+    if (!/^[A-Za-z0-9.]{3,10}$/.test(newName)) {
+        state.showDialog("نام نامعتبر", "نام باید ۳ تا ۱۰ کاراکتر باشد و فقط شامل حروف انگلیسی، اعداد و نقطه باشد.");
         return;
     }
     if (!state.backendReady || !state.currentProfile) {
