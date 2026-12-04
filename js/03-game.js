@@ -57,7 +57,7 @@ state.showMatchmaking = function (role) {
         const el = document.getElementById(id);
         if (el) el.hidden = true;
     });
-    document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف...";
+    document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف.";
     const cancelButton = document.getElementById("cancelMatchmakingButton");
     cancelButton.hidden = false;
     cancelButton.disabled = false;
@@ -81,7 +81,7 @@ state.showMatchFound = function (row) {
     document.getElementById("searchLeftStakeValue").textContent = state.persianDigits(fee);
     document.getElementById("searchRightStakeValue").textContent = state.persianDigits(fee);
     document.getElementById("matchmakingPotValue").textContent = state.persianDigits(fee * 2);
-    document.getElementById("matchmakingStatus").textContent = "حریف پیدا شد! بازی تا چند لحظه دیگر آغاز می‌شود";
+    document.getElementById("matchmakingStatus").textContent = "حریف پیدا شد! بازی تا چند لحظه دیگر آغاز می‌شود.";
     const cancel = document.getElementById("cancelMatchmakingButton");
     cancel.disabled = true;
     cancel.textContent = "آماده‌سازی...";
@@ -158,11 +158,12 @@ state.updateDotsHeader = function () {
     document.getElementById("playerTwoCard").classList.toggle("is-active", state.dotsMatch.currentPlayer === 1);
     [0, 1].forEach(index => {
         const hearts = document.getElementById(index === 0 ? "playerOneHearts" : "playerTwoHearts");
-        const chances = state.dotsMatch.players[index].chances;
+        const chances = Math.max(0, Math.min(3, Number(state.dotsMatch.players[index].chances ?? 3)));
+        const lostCount = 3 - chances;
         [...hearts.children].forEach((heart, heartIndex) => {
-            const lost = heartIndex >= Math.max(0, Math.min(3, chances));
+            const lost = heartIndex < lostCount;
             heart.classList.toggle("lost", lost);
-            heart.style.setProperty("background", lost ? "#f13d50" : "#20df62", "important");
+            heart.style.setProperty("background", lost ? "#f1263d" : "#20df62", "important");
             heart.style.setProperty("box-shadow", lost ? "0 0 4px rgba(241,61,80,.45)" : "0 0 4px rgba(30,230,95,.5)", "important");
         });
     });
@@ -203,101 +204,81 @@ state.renderDotsBoard = function () {
     const tracks = `repeat(${trackCount}, minmax(0, 1fr))`;
     state.gameGrid.style.gridTemplateColumns = tracks;
     state.gameGrid.style.gridTemplateRows = tracks;
+
     for (let row = 0; row < trackCount; row++) {
-        for (let column = 0; column < trackCount; column++) {
-            if (row % 2 === 0 && column % 2 === 0) {
+        for (let col = 0; col < trackCount; col++) {
+            if (row % 2 === 0 && col % 2 === 0) {
                 const dot = document.createElement("span");
                 dot.className = "dots-board-dot";
-                dot.setAttribute("aria-hidden", "true");
                 state.gameGrid.appendChild(dot);
             }
-            else if (row % 2 === 0 && column % 2 === 1) {
-                state.createDotsEdge("h", row / 2, (column - 1) / 2);
-            }
-            else if (row % 2 === 1 && column % 2 === 0) {
-                state.createDotsEdge("v", (row - 1) / 2, column / 2);
+            else if (row % 2 === 0 || col % 2 === 0) {
+                const edge = document.createElement("button");
+                edge.type = "button";
+                edge.className = `dots-board-edge ${row % 2 === 0 ? "edge-h" : "edge-v"}`;
+                edge.dataset.edge = `${row}-${col}`;
+                edge.setAttribute("aria-label", "انتخاب خط");
+                edge.disabled = state.dotsMatch.finished;
+                edge.addEventListener("click", () => state.playDotsEdge(edge));
+                state.gameGrid.appendChild(edge);
             }
             else {
-                const box = document.createElement("div");
+                const box = document.createElement("span");
                 box.className = "dots-board-box";
-                box.dataset.box = `${(row - 1) / 2}-${(column - 1) / 2}`;
                 state.gameGrid.appendChild(box);
             }
         }
     }
-    Object.entries(state.dotsMatch.edges).forEach(([key, owner]) => {
+
+    Object.entries(state.dotsMatch.edges || {}).forEach(([key, owner]) => {
         const edge = state.gameGrid.querySelector(`[data-edge="${key}"]`);
-        if (!edge)
-            return;
+        if (!edge) return;
         const isGuestOwner = owner === state.dotsMatch.players[0].id;
         edge.classList.add("taken", isGuestOwner ? "line-guest" : "line-host");
-        edge.disabled = true;
-    });
-    Object.entries(state.dotsMatch.boxes).forEach(([key, owner]) => {
-        const box = state.gameGrid.querySelector(`[data-box="${key}"]`);
-        if (!box)
-            return;
-        box.classList.add(owner === state.dotsMatch.players[0].id ? "claimed-guest" : "claimed-host");
-    });
-    state.gameGrid.querySelectorAll(".dots-board-edge:not(.taken)").forEach(edge => {
         edge.disabled = state.dotsMatch.finished;
-        edge.setAttribute("aria-disabled", String(state.dotsMatch.finished));
     });
-};
 
-state.gameGrid.addEventListener("click", event => {
-    const edge = event.target.closest(".dots-board-edge");
-    if (!edge || !state.gameGrid.contains(edge))
-        return;
-    state.playDotsEdge(edge);
-});
-
-state.createDotsEdge = function (direction, row, column) {
-    const edge = document.createElement("button");
-    edge.type = "button";
-    edge.className = `dots-board-edge edge-${direction}`;
-    edge.dataset.edge = `${direction}-${row}-${column}`;
-    edge.setAttribute("aria-label", "کشیدن خط");
-    state.gameGrid.appendChild(edge);
+    Object.entries(state.dotsMatch.boxes || {}).forEach(([key, owner]) => {
+        const box = state.gameGrid.children[Number(key)];
+        if (box) {
+            box.classList.add(owner === state.dotsMatch.players[0].id ? "claimed-guest" : "claimed-host");
+        }
+    });
 };
 
 state.applyOnlineMatch = function (row) {
-    if (!row || row.id !== state.onlineMatchId)
+    if (!row)
         return;
-    const oldTurn = state.dotsMatch?.turnStartedAt;
     const guestId = row.guest_id;
     const hostId = row.host_id;
     const guest = { id: guestId, name: row.guest_name || "میهمان", avatar: row.guest_avatar_url, score: Number(row.guest_score || 0), chances: Number(row.guest_chances ?? 3) };
     const host = { id: hostId, name: row.host_name || "میزبان", avatar: row.host_avatar_url, score: Number(row.host_score || 0), chances: Number(row.host_chances ?? 3) };
-    const turnStartedAt = new Date(row.turn_started_at || Date.now()).getTime();
     state.dotsMatch = {
         id: row.id,
-        size: row.size,
-        currentPlayer: row.current_player_id === guestId ? 0 : 1,
+        size: Number(row.board_size || 4),
+        status: row.status,
         finished: row.status === "finished",
+        currentPlayer: row.current_player_id === guestId ? 0 : 1,
+        currentPlayerId: row.current_player_id,
+        turnStartedAt: new Date(row.turn_started_at || Date.now()).getTime(),
         edges: row.edges || {},
         boxes: row.boxes || {},
         players: [guest, host],
-        turnStartedAt,
+        entryFee: Number(row.entry_fee || 0),
         chatLockedBy: row.chat_locked_by || null
     };
     state.chatLockOwner = state.dotsMatch.chatLockedBy;
     state.updateChatLockUI();
-    if (oldTurn !== turnStartedAt || !state.gameGrid.children.length)
+    if (!state.gameGrid.children.length || state.gameGrid.children.length !== (state.dotsMatch.size * 2 + 1) ** 2)
         state.renderDotsBoard();
     else {
         Object.entries(state.dotsMatch.edges).forEach(([key, owner]) => {
             const edge = state.gameGrid.querySelector(`[data-edge="${key}"]`);
-            if (!edge)
-                return;
+            if (!edge) return;
             const isGuestOwner = owner === state.dotsMatch.players[0].id;
             edge.classList.add("taken", isGuestOwner ? "line-guest" : "line-host");
-            edge.disabled = true;
-        });
-        Object.entries(state.dotsMatch.boxes).forEach(([key, owner]) => {
-            const box = state.gameGrid.querySelector(`[data-box="${key}"]`);
-            if (box)
-                box.classList.add(owner === state.dotsMatch.players[0].id ? "claimed-guest" : "claimed-host");
+            edge.disabled = state.dotsMatch.finished;
+            edge.setAttribute("aria-disabled", String(state.dotsMatch.finished));
         });
         state.gameGrid.querySelectorAll(".dots-board-edge:not(.taken)").forEach(edge => {
             edge.disabled = state.dotsMatch.finished;
@@ -502,7 +483,7 @@ state.joinMatchmakingQueue = async function () {
                 state.showDialog("سکه کافی نیست", "برای ورود به این مسابقه سکه کافی نداری.");
                 return;
             }
-            document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف...";
+            document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف.";
             return;
         }
         state.matchmakingId = data.id;
@@ -510,7 +491,7 @@ state.joinMatchmakingQueue = async function () {
             state.showMatchFound(data);
             return;
         }
-        document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف...";
+        document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف.";
     }
     finally {
         state.matchmakingJoinBusy = false;
@@ -524,7 +505,7 @@ state.pollMatchmaking = async function () {
     }
     const { data, error } = await state.gameSupabase.from("dots_matches").select("*").eq("id", state.matchmakingId).maybeSingle();
     if (error) {
-        document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف...";
+        document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف.";
         return;
     }
     if (data?.status === "active") {
@@ -533,7 +514,7 @@ state.pollMatchmaking = async function () {
     }
     if (!data || data.status === "cancelled") {
         state.matchmakingId = null;
-        document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف...";
+        document.getElementById("matchmakingStatus").textContent = "در حال جستجوی حریف.";
         await state.joinMatchmakingQueue();
     }
 };
