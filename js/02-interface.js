@@ -60,10 +60,10 @@ state.showDialog = function (title, message, onOk = null) {
     state.dialogTitle.textContent = title;
     state.dialogMessage.textContent = message;
     state.dialogMessage.style.whiteSpace = "pre-line";
+    state.dialogMessage.style.textAlign = "";
     state.dialogOk.textContent = "باشه";
     state.dialogOk.style.background = "#c58bff";
-    state.dialogCancel.style.setProperty("background", "#20a653", "important");
-    state.dialogCancel.style.setProperty("color", "#ffffff", "important");
+    state.dialogCancel.style.background = "#276b43";
     state.dialogCancel.classList.add("hidden");
     state.dialogCancelAction = null;
     state.dialogOkAction = onOk;
@@ -71,20 +71,41 @@ state.showDialog = function (title, message, onOk = null) {
 };
 
 state.showConfirmDialog = function (title, message, onConfirm) {
-    state.dialogTitle.textContent = title;
+    state.dialogTitle.textContent = title === "ترک بازی؟" ? "ترک بازی" : title;
     state.dialogMessage.textContent = message;
     state.dialogMessage.style.whiteSpace = "pre-line";
+    state.dialogMessage.style.textAlign = "";
     state.dialogOk.textContent = "ترک کردن";
-    state.dialogOk.style.setProperty("background", "#ef293d", "important");
-    state.dialogOk.style.setProperty("color", "#ffffff", "important");
+    state.dialogOk.style.background = "#c92f43";
     state.dialogCancel.textContent = "ادامه دادن";
-    state.dialogCancel.style.setProperty("background", "#20a653", "important");
-    state.dialogCancel.style.setProperty("color", "#ffffff", "important");
+    state.dialogCancel.style.background = "#276b43";
     state.dialogCancel.classList.remove("hidden");
     state.dialogCancelAction = null;
     state.dialogOkAction = onConfirm;
     state.overlay.classList.remove("hidden");
 };
+
+
+state.showProfileRequiredDialog = function () {
+    if (!state.isProfileComplete() && !state.overlay.classList.contains("hidden") && state.dialogTitle.textContent === "توجه")
+        return;
+    state.showDialog("توجه", "کاربر گرامی!\nلطفا ابتدا نام و پروفایل بگذارید.");
+    state.dialogMessage.style.textAlign = "center";
+};
+
+document.addEventListener("click", event => {
+    if (state.isProfileComplete())
+        return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target)
+        return;
+    if (target.closest("#profileOpenButton, #userName, #profileOverlay, #dialogOverlay"))
+        return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    state.showProfileRequiredDialog();
+}, true);
 
 state.closeDialog = function () {
     state.overlay.classList.add("hidden");
