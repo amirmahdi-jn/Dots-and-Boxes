@@ -217,11 +217,20 @@ chatExpandedLayoutStyle.textContent = `
     width: 100%;
 }
 .chat-message-mine {
-    flex-direction: row-reverse !important;
+    flex-direction: row !important;
     justify-content: flex-start !important;
 }
 .chat-message-theirs {
+    flex-direction: row-reverse !important;
     justify-content: flex-start !important;
+}
+.chat-message-row .chat-mine {
+    border-bottom-left-radius: 3px !important;
+    border-bottom-right-radius: 13px !important;
+}
+.chat-message-row .chat-theirs {
+    border-bottom-right-radius: 3px !important;
+    border-bottom-left-radius: 13px !important;
 }
 .chat-message-avatar {
     display: block;
@@ -238,6 +247,25 @@ chatExpandedLayoutStyle.textContent = `
 }
 .chat-expanded-compose {
     direction: ltr;
+    gap: 5px !important;
+}
+#chatExpandedScreen .chat-expanded-compose #chatExpandedSend,
+#chatExpandedScreen .chat-expanded-compose #chatExpandButton {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+}
+.game-chat-bar {
+    margin-top: auto !important;
+    align-self: stretch;
+    flex: 0 0 58px !important;
+    gap: 5px !important;
+}
+#chatSendButton,
+#chatExpandButton {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
 }
 .chat-lock-button,
 .chat-expand-button,
