@@ -150,19 +150,25 @@ state.submitChatInput = async function (input) {
 
 const sendIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>';
 const expandIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="m8 18 4 4 4-4"/><path d="m8 6 4-4 4 4"/></svg>';
+
 document.getElementById("chatSendButton").innerHTML = sendIconSvg;
 document.getElementById("chatExpandedSend").innerHTML = sendIconSvg;
 document.getElementById("chatExpandButton").innerHTML = expandIconSvg;
+
 document.getElementById("chatSendButton").addEventListener("click", () => state.submitChatInput(state.chatMessageInput));
+
 state.chatMessageInput.addEventListener("keydown", event => {
     if (event.key === "Enter")
         state.submitChatInput(state.chatMessageInput);
 });
+
 document.getElementById("chatExpandedSend").addEventListener("click", () => state.submitChatInput(document.getElementById("chatExpandedInput")));
+
 document.getElementById("chatExpandedInput").addEventListener("keydown", event => {
     if (event.key === "Enter")
         state.submitChatInput(document.getElementById("chatExpandedInput"));
 });
+
 const chatExpandButton = document.getElementById("chatExpandButton");
 const chatExpandedBack = document.getElementById("chatExpandedBack");
 const chatExpandedHeader = state.chatExpandedScreen.querySelector(".chat-expanded-header");
@@ -182,6 +188,7 @@ if (chatExpandedDate)
     chatExpandedDate.remove();
 
 const chatExpandedLayoutStyle = document.createElement("style");
+
 chatExpandedLayoutStyle.textContent = `
 .app-shell.game-active .dots-board-edge.line-guest.edge-h::before {
     background: repeating-linear-gradient(90deg, #f1263d 0 15px, transparent 15px 23px) !important;
@@ -248,6 +255,11 @@ chatExpandedLayoutStyle.textContent = `
 .chat-expanded-compose {
     direction: ltr;
     gap: 5px !important;
+    flex: 0 0 auto !important;
+    margin-top: auto !important;
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 5 !important;
 }
 #chatExpandedScreen .chat-expanded-compose #chatExpandedSend,
 #chatExpandedScreen .chat-expanded-compose #chatExpandButton {
@@ -261,7 +273,13 @@ chatExpandedLayoutStyle.textContent = `
     flex: 0 0 58px !important;
     gap: 5px !important;
 }
-#chatSendButton,
+#chatSendButton {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+}
 #chatExpandButton {
     flex: 0 0 38px !important;
     width: 38px !important;
@@ -328,6 +346,7 @@ chatExpandedLayoutStyle.textContent = `
     color: #ef3340 !important;
 }
 `;
+
 document.head.appendChild(chatExpandedLayoutStyle);
 
 state.closeExpandedChat = function () {
@@ -387,15 +406,18 @@ state.leaveOnlineMatch = async function () {
     const matchId = state.onlineMatchId;
     state.stopDotsTimer();
     state.stopMatchPolling();
+
     if (state.matchChannel) {
         state.gameSupabase.removeChannel(state.matchChannel);
         state.matchChannel = null;
     }
+
     if (matchId && state.gameSupabase) {
         const { error } = await state.gameSupabase.rpc("leave_dots_match", { p_match_id: matchId });
         if (error)
             state.showDialog("ترک بازی", "خروج از بازی ثبت نشد. دوباره تلاش کن.");
     }
+
     state.onlineMatchId = null;
     state.dotsMatch = null;
     state.chatLockOwner = null;
@@ -417,6 +439,7 @@ window.addEventListener("popstate", () => {
     else if (!state.gameScreen.classList.contains("hidden")) {
         state.askLeaveGame();
     }
+
     if (!state.gameScreen.classList.contains("hidden")) {
         history.pushState({ dotsGameGuard: true }, "", location.href);
     }
@@ -424,12 +447,14 @@ window.addEventListener("popstate", () => {
         state.gameBackGuardActive = false;
     }
 });
+
 window.addEventListener("keydown", event => {
     if (event.key === "Escape" && !state.gameScreen.classList.contains("hidden") && state.chatExpandedScreen.classList.contains("hidden")) {
         event.preventDefault();
         state.askLeaveGame();
     }
 });
+
 state.receiveDotsChatMessage = () => false;
 state.updateChatLockUI();
 state.startButton.addEventListener("click", state.startGame);
