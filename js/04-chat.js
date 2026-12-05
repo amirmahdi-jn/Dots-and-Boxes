@@ -150,7 +150,7 @@ state.submitChatInput = async function (input) {
 
 const sendIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>';
 const expandIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#20df62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-vertical preview-icon"><path d="M12 2v20"/><path d="m8 18 4 4 4-4"/><path d="m8 6 4-4 4 4"/></svg>';
-const collapseIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#20df62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-vertical preview-icon"><path d="M12 2v9"/><path d="m8 7 4 4 4-4"/><path d="M12 22v-9"/><path d="m8 17 4-4 4 4"/></svg>';
+const collapseIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#20df62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-vertical preview-icon"><path d="M12 2v7"/><path d="m8 5 4 4 4-4"/><path d="M12 22v-7"/><path d="m8 19 4-4 4 4"/></svg>';
 document.getElementById("chatSendButton").innerHTML = sendIconSvg;
 document.getElementById("chatExpandedSend").innerHTML = sendIconSvg;
 document.getElementById("chatExpandButton").innerHTML = expandIconSvg;
