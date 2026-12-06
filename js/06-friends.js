@@ -10,6 +10,8 @@ friendsStyle.textContent = `
 .friend-row-actions{display:flex;align-items:center;gap:6px}
 .friend-remove-button{border:0;border-radius:8px;padding:7px 10px;background:#a52c39;color:#fff;font-weight:800}
 .friend-pending-label{color:#222;font-size:12px;font-weight:800}
+.friend-request-actions button{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.friend-request-actions button svg{width:22px;height:22px;display:block;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .private-chat-screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;min-height:0;background:#dce8e7}
 .private-chat-screen.hidden{display:none!important}
 .private-chat-header{min-height:68px;display:flex;align-items:center;gap:12px;padding:8px 12px;background:#1766a8;color:#fff}
@@ -263,6 +265,7 @@ async function sendPrivateMessage(event) {
 
 function createFriendRow(friend, type) {
     const row = el("div", "friend-row");
+    const requestId = friend.request_id || friend.id;
 
     friend.id = friend.id || friend.user_id;
     row.dir = "ltr";
@@ -305,15 +308,22 @@ function createFriendRow(friend, type) {
     if (type === "incoming") {
         const actions = el("div", "friend-request-actions");
 
-        const accept = el("button", "friend-request-accept", "✓");
-        const reject = el("button", "friend-request-reject", "×");
+        const reject = createRequestIconButton(
+            "friend-request-reject",
+            "رد درخواست دوستی",
+            "M18 6 6 18",
+            "m6 6 12 12"
+        );
+        const accept = createRequestIconButton(
+            "friend-request-accept",
+            "پذیرفتن درخواست دوستی",
+            "M20 6 9 17l-5-5"
+        );
 
-        accept.type = reject.type = "button";
+        reject.addEventListener("click", () => respondRequest(requestId, false));
+        accept.addEventListener("click", () => respondRequest(requestId, true));
 
-        accept.addEventListener("click", () => respondRequest(friend.id, true));
-        reject.addEventListener("click", () => respondRequest(friend.id, false));
-
-        actions.append(accept, reject);
+        actions.append(reject, accept);
         row.append(actions);
 
     } else if (type === "friend") {
@@ -328,10 +338,39 @@ function createFriendRow(friend, type) {
         row.append(actions);
 
     } else if (type === "outgoing") {
-        row.append(el("span", "friend-pending-label", "در انتظار"));
+        const actions = el("div", "friend-request-actions");
+        const cancel = createRequestIconButton(
+            "friend-request-reject",
+            "لغو درخواست دوستی",
+            "M18 6 6 18",
+            "m6 6 12 12"
+        );
+        cancel.addEventListener("click", () => cancelOutgoingRequest(requestId));
+        actions.append(cancel);
+        row.append(actions);
     }
 
     return row;
+}
+
+function createRequestIconButton(className, label, ...paths) {
+    const button = el("button", className);
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+
+    paths.forEach(pathData => {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", pathData);
+        svg.append(path);
+    });
+
+    button.append(svg);
+    return button;
 }
 
 function renderFriendGroup(sectionId, listId, data, type) {
@@ -434,6 +473,31 @@ async function removeFriend(friendId) {
         return state.showDialog(
             "حذف دوست ناموفق",
             error.message || "حذف انجام نشد."
+        );
+    }
+
+    await state.refreshFriends();
+}
+
+async function cancelOutgoingRequest(requestId) {
+    if (!requestId) {
+        return state.showDialog(
+            "لغو درخواست ناموفق",
+            "شناسه درخواست پیدا نشد. فهرست را دوباره بارگذاری کن."
+        );
+    }
+
+    const { error } = await state.gameSupabase.rpc(
+        "cancel_friend_request",
+        {
+            p_request_id: requestId
+        }
+    );
+
+    if (error) {
+        return state.showDialog(
+            "لغو درخواست ناموفق",
+            error.message || "لغو درخواست انجام نشد."
         );
     }
 
