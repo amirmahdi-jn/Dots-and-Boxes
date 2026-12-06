@@ -3,7 +3,7 @@ import { state } from "../state.js";
 state.friendIncomingRequests = [];
 state.friendOutgoingRequests = [];
 state.friendList = [];
-state.friendManagementUsername = "AmirMahdi";
+state.friendManagementUsername = "ADMIN";
 
 function createFriendRow(friend, type) {
     const row = document.createElement("div");
@@ -28,7 +28,7 @@ function createFriendRow(friend, type) {
 
     identity.append(avatar, name);
 
-    if (friend.username === "AmirMahdi") {
+    if (String(friend.username || "").toUpperCase() === "ADMIN") {
         const verified = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         verified.setAttribute("viewBox", "0 0 24 24");
         verified.setAttribute("width", "24");
