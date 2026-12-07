@@ -61,28 +61,25 @@ state.updateBalanceDisplays = function () {
 
 const offlineOverlay = document.getElementById("offlineOverlay");
 const offlineRetryButton = document.getElementById("offlineRetryButton");
-function updateOfflineOverlay() {
-    if (!offlineOverlay) return;
-    offlineOverlay.classList.toggle("hidden", navigator.onLine);
-}
-window.addEventListener("online", updateOfflineOverlay);
-window.addEventListener("offline", updateOfflineOverlay);
-offlineRetryButton?.addEventListener("click", updateOfflineOverlay);
-updateOfflineOverlay();
 
-const offlineOverlay = document.getElementById("offlineOverlay");
-const offlineRetryButton = document.getElementById("offlineRetryButton");
 function updateOfflineOverlay() {
     if (!offlineOverlay) return;
     offlineOverlay.classList.toggle("hidden", navigator.onLine);
 }
+
 window.addEventListener("online", updateOfflineOverlay);
 window.addEventListener("offline", updateOfflineOverlay);
+
 offlineRetryButton?.addEventListener("click", () => {
     updateOfflineOverlay();
-    if (!navigator.onLine) offlineRetryButton.textContent = "اتصال برقرار نیست";
-    else offlineRetryButton.textContent = "متصل شد";
+
+    if (!navigator.onLine) {
+        offlineRetryButton.textContent = "اتصال برقرار نیست";
+    } else {
+        offlineRetryButton.textContent = "متصل شد";
+    }
 });
+
 updateOfflineOverlay();
 
 state.updateBalanceDisplays();
