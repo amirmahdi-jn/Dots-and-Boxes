@@ -1,0 +1,477 @@
+.chat-lock-button, .chat-send-button, .chat-expand-button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #f1f5f8;
+  padding: 0;
+}
+.chat-lock-button { width: 36px; height: 40px; font-size: 27px; filter: grayscale(1); }
+.chat-send-button {
+  width: 48px; height: 48px; border-radius: 50%;
+  color: white; background: #159bd0; font-size: 29px;
+  transform: rotate(0deg);
+}
+.chat-send-button:disabled, .chat-expanded-compose button:disabled { opacity: .35; }
+.chat-expand-button { width: 42px; height: 46px; color: #00e9dc; font-size: 42px; line-height: 1; font-weight: 400; }
+.chat-live-messages {
+  position: absolute;
+  left: 8px; right: 8px; bottom: calc(100% + 7px);
+  display: flex; flex-direction: column; gap: 5px;
+  pointer-events: none;
+  max-height: 38vh; overflow: hidden;
+}
+.chat-bubble {
+  max-width: min(78%, 330px);
+  width: fit-content;
+  padding: 7px 12px;
+  border-radius: 13px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 8px rgba(0,0,0,.22);
+  animation: chatBubbleIn .16s ease-out;
+}
+.chat-mine { align-self: flex-end; background: #1677c8; border-bottom-right-radius: 3px; }
+.chat-theirs { align-self: flex-start; background: #3b4653; border-bottom-left-radius: 3px; }
+@keyframes chatBubbleIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.chat-expanded-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #183f68, #0d2944);
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+}
+.chat-expanded-screen.hidden { display: none !important; }
+.chat-expanded-header {
+  min-height: 58px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.chat-expanded-header button {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #071a2c; font-size: 27px;
+}
+.chat-expanded-header strong { flex: 1; font-size: 17px; }
+.chat-expanded-header span { font-size: 11px; color: #b7d6ef; }
+.chat-history {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 18px 4px;
+}
+.chat-expanded-compose {
+  display: flex; gap: 8px; padding: 8px;
+  background: #030405; border-radius: 8px;
+}
+.chat-expanded-compose input {
+  flex: 1; min-width: 0; border: 0; outline: 0;
+  background: transparent; color: white; direction: rtl;
+  font: inherit; padding: 0 8px;
+}
+.chat-expanded-compose button {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #159bd0; color: white; font-size: 27px;
+}
+@media (max-height: 650px) {
+  .game-chat-bar { flex-basis: 52px; padding-block: 3px; }
+  .chat-send-button { width: 42px; height: 42px; }
+}
+
+
+
+.dots-game-board-wrap {
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: #b98f91 !important;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.16) 46px 55px, transparent 55px 102px),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(255,255,255,.16) 46px 55px, transparent 55px 102px),
+    repeating-linear-gradient(0deg, rgba(105,65,68,.09) 0 2px, transparent 2px 102px),
+    repeating-linear-gradient(90deg, rgba(105,65,68,.09) 0 2px, transparent 2px 102px) !important;
+}
+.dots-game-board {
+  width: min(100%, 520px) !important;
+  max-height: 100% !important;
+  flex: 0 1 auto;
+}
+.dots-board-dot {
+  width: clamp(12px, 3.1vw, 18px) !important;
+  height: clamp(12px, 3.1vw, 18px) !important;
+  background: #263746 !important;
+  border: 3px solid #e3e8ec !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.48), 0 0 2px rgba(255,255,255,.8) !important;
+}
+
+
+.chat-expanded-screen {
+  background: rgba(5, 17, 29, .56) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(135%);
+  backdrop-filter: blur(15px) saturate(135%);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.chat-expanded-header {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 16px;
+  padding: 7px 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.chat-expanded-header button {
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.2);
+}
+.chat-expanded-header strong { text-align: center; }
+.chat-expanded-date {
+  color: rgba(255,255,255,.86) !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
+.chat-history {
+  margin: 12px 0;
+  padding: 16px 10px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 18px;
+  background: rgba(255,255,255,.055);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+.chat-message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  width: 100%;
+}
+.chat-message-mine { justify-content: flex-end; }
+.chat-message-theirs { justify-content: flex-start; }
+.chat-message-time {
+  flex: 0 0 auto;
+  color: rgba(255,255,255,.62);
+  font-size: 10px;
+  line-height: 1.6;
+  padding-bottom: 3px;
+  direction: ltr;
+}
+.chat-message-row .chat-bubble {
+  max-width: min(76%, 330px);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 5px 16px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.13);
+}
+.chat-message-row .chat-mine { background: rgba(22,119,200,.78); }
+.chat-message-row .chat-theirs { background: rgba(59,70,83,.78); }
+.chat-expanded-compose {
+  direction: ltr;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 18px;
+  padding: 8px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.chat-expanded-compose input {
+  direction: rtl;
+  text-align: right;
+}
+.chat-expanded-compose button {
+  flex: 0 0 46px;
+}
+
+
+#gameScreen.chat-expanded-active .dots-game-board-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  padding: 8px 0 !important;
+}
+#gameScreen.chat-expanded-active .dots-game-board {
+  width: min(80vw, 380px) !important;
+  max-width: 80vw !important;
+  max-height: min(80vw, 64vh) !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 1 auto !important;
+  margin: 0 auto !important;
+}
+
+
+.chat-expanded-date {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100%;
+  margin: 7px 0 2px;
+  padding: 7px 10px;
+  text-align: center;
+  color: rgba(255,255,255,.9) !important;
+  font-size: 12px !important;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 12px;
+}
+.chat-message-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  width: 100%;
+}
+.chat-message-mine { align-items: flex-end !important; }
+.chat-message-theirs { align-items: flex-end !important; }
+.chat-message-time {
+  display: block;
+  padding: 0 5px !important;
+  margin: 0 !important;
+  font-size: 10px;
+  line-height: 1.35;
+  color: rgba(255,255,255,.66);
+  text-align: right !important;
+  direction: rtl !important;
+  align-self: flex-end !important;
+}
+
+.matchmaking-screen {
+  position: relative;
+  width: 100%;
+  min-height: calc(100dvh - 112px);
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(24px, 7vh, 68px) 18px max(18px, env(safe-area-inset-bottom));
+  color: #fff;
+  background: #071522;
+  box-sizing: border-box;
+}
+.matchmaking-heading {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(23px, 6vw, 36px);
+  line-height: 1.5;
+  font-weight: 900;
+  color: #f3f5f8;
+}
+.matchmaking-versus {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 3vw, 24px);
+  padding: 18px 0;
+}
+.matchmaking-player {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 5px solid #f4f4f4;
+  border-radius: 30px;
+  background: #111;
+  box-shadow: 0 5px 0 rgba(0,0,0,.25);
+}
+.matchmaking-avatar {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 10%;
+  box-sizing: border-box;
+  background: #101010;
+}
+.matchmaking-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+.matchmaking-player strong {
+  width: 100%;
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  padding: 5px 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #101010;
+  background: #f2f2f2;
+  font-size: clamp(12px, 3.5vw, 19px);
+  text-align: center;
+  direction: ltr;
+  overflow-wrap: anywhere;
+}
+.matchmaking-vs {
+  color: #69e600;
+  font-size: clamp(39px, 10vw, 72px);
+  line-height: 1;
+  font-weight: 1000;
+  -webkit-text-stroke: 2px #07100a;
+  text-shadow: 3px 4px 0 #000;
+}
+.matchmaking-bottom {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.matchmaking-bottom span { font-size: clamp(15px, 4vw, 20px); font-weight: 800; }
+.matchmaking-bottom button {
+  padding: 9px 22px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 22px;
+  color: #fff;
+  background: #263b50;
+  font: inherit;
+  font-size: 13px;
+}
+.matchmaking-bottom button:disabled { opacity: .5; }
+
+.app-shell.game-active .dots-game-board-wrap {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 205px - 70px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  overflow: hidden !important;
+  padding: 6px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.app-shell.game-active .dots-game-board {
+  width: min(100%, 520px, calc(100dvh - 235px - env(safe-area-inset-top) - env(safe-area-inset-bottom))) !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: hidden !important;
+  flex: 0 1 auto !important;
+  box-sizing: border-box !important;
+}
+.app-shell.game-active .dots-board-dot {
+  width: clamp(6px, 2vw, 13px) !important;
+  height: clamp(6px, 2vw, 13px) !important;
+}
+.app-shell.game-active .dots-board-edge.edge-h::before {
+  width: 100% !important;
+  height: clamp(4px, 1.2vw, 8px) !important;
+}
+.app-shell.game-active .dots-board-edge.edge-v::before {
+  width: clamp(4px, 1.2vw, 8px) !important;
+  height: 100% !important;
+}
+.app-shell.game-active .dots-board-edge:disabled:not(.taken) { opacity: .7; }
+@media (max-width: 420px) {
+  .matchmaking-screen { min-height: calc(100dvh - 100px); padding-inline: 12px; }
+  .matchmaking-player { border-width: 4px; border-radius: 22px; }
+  .matchmaking-player strong { min-height: 44px; }
+  .app-shell.game-active .dots-game-board {
+    width: min(94vw, calc(100dvh - 225px - env(safe-area-inset-top) - env(safe-area-inset-bottom))) !important;
+  }
+}
+
+.app-shell.matchmaking-active {
+  min-height: 100dvh !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+}
+.app-shell.matchmaking-active > .topbar,
+.app-shell.matchmaking-active > .bottom-nav { display: none !important; }
+
+
+
+.matchmaking-screen {
+  min-height: 100dvh;
+  height: 100dvh;
+  justify-content: center;
+  gap: clamp(30px, 6vh, 58px);
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(35, 112, 65, .34), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, #102c20 0%, #071522 72%);
+}
+.matchmaking-versus {
+  flex: 0 0 auto;
+  width: min(100%, 620px);
+  gap: clamp(12px, 4vw, 34px);
+  padding: 0;
+  align-items: center;
+}
+.matchmaking-player {
+  width: min(100%, 220px);
+  justify-self: center;
+  border: 4px solid #fff;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.16), 0 12px 28px rgba(0,0,0,.32);
+}
+.matchmaking-avatar { padding: 9%; background: #fff; }
+.matchmaking-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+.matchmaking-player strong {
+  min-height: 52px;
+  border-top: 1px solid #e8e8e8;
+  border-radius: 0 0 20px 20px;
+}
+.matchmaking-vs {
+  color: #39e75b;
+  font-size: clamp(42px, 11vw, 76px);
+  -webkit-text-stroke: 2px #092012;
+  text-shadow: 0 0 18px rgba(57,231,91,.28), 3px 4px 0 #000;
+}
+.matchmaking-bottom { flex: 0 0 auto; min-height: 0; gap: 22px; }
+.matchmaking-bottom span {
+  font-size: clamp(17px, 4.5vw, 23px);
+  font-weight: 900;
+  color: #f3fff5;
+  text-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+.matchmaking-bottom button {
+  min-width: 142px;
+  min-height: 46px;
+  padding: 10px 28px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #287c45, #15542e);
+  box-shadow: 0 5px 0 #0b321c, 0 8px 18px rgba(0,0,0,.25);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+}
+.matchmaking-bottom button:active { transform: translateY(2px); box-shadow: 0 3px 0 #0b321c; }
+
+
+.app-shell.game-active .game-chat-bar {
+  flex: 0 0 58px;
+  margin-top: auto;
+  position: relative;
+  z-index: 8;
+}
+.app-shell.game-active .dots-game-board-wrap { touch-action: pan-y; }
+.app-shell.game-active .dots-board-edge {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.app-shell.game-active .dots-board-edge:not(:disabled) { pointer-events: auto; }
+.app-shell.game-active .dots-board-dot {
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #e8f4ec 38%, #a8c9b2 100%) !important;
+  border: 2px solid #f4fff6 !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.4), 0 0 0 2px rgba(31,130,65,.24) !important;
+}
+.app-shell.game-active .dots-board-edge:not(.taken):active::before { background: rgba(57,231,91,.5); }
+.dots-timer-text { display: none !important; }
