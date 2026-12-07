@@ -93,13 +93,13 @@ state.updateChatFriendRequestState = async function () {
                 return (username && requestName === username) || ids.some(id => requestIds.includes(id));
             });
             if (isFriend) {
-                button.textContent = "شما دوست هستید.";
+                button.textContent = ".شما دوست هستید";
                 button.dataset.state = "done";
                 button.disabled = true;
                 return;
             }
             if (isPending) {
-                button.textContent = "درخواست ارسال شد.";
+                button.textContent = ".درخواست ارسال شد";
                 button.dataset.state = "done";
                 button.disabled = true;
                 return;
@@ -123,12 +123,12 @@ if (chatFriendRequestButton) {
         const opponent = state.chatOpponent || {};
         const opponentId = state.chatOpponentId;
         if (!opponentId || !state.gameSupabase || !state.backendReady) {
-            chatFriendRequestButton.textContent = "ارسال درخواست انجام نشد.";
+            chatFriendRequestButton.textContent = ".ارسال درخواست انجام نشد";
             return;
         }
 
         chatFriendRequestButton.disabled = true;
-        chatFriendRequestButton.textContent = "در حال درخواست دوستی...";
+        chatFriendRequestButton.textContent = "...در حال درخواست دوستی";
         chatFriendRequestButton.dataset.state = "sending";
         try {
             let username = opponent.username || opponent.profile_username || opponent.profile?.username || opponent.user?.username || null;
@@ -149,11 +149,11 @@ if (chatFriendRequestButton) {
             if (error) throw error;
 
             if (data === "sent") {
-                chatFriendRequestButton.textContent = "درخواست ارسال شد.";
+                chatFriendRequestButton.textContent = ".درخواست ارسال شد";
                 chatFriendRequestButton.dataset.state = "done";
                 chatFriendRequestButton.disabled = true;
             } else if (data === "already_friends" || data === "accepted") {
-                chatFriendRequestButton.textContent = "شما دوست هستید.";
+                chatFriendRequestButton.textContent = ".شما دوست هستید";
                 chatFriendRequestButton.dataset.state = "done";
                 chatFriendRequestButton.disabled = true;
             } else {
