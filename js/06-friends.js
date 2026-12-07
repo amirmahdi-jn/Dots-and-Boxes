@@ -906,7 +906,7 @@ async function sendPrivateMessage(event) {
     input.focus();
 }
 
-function compressPrivateImage(file) {
+async function compressPrivateImage(file) {
     if (!file || !file.type.startsWith("image/")) throw new Error("فایل انتخاب‌شده تصویر نیست.");
     let bitmap;
     try {
