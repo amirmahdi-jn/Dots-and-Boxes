@@ -292,13 +292,13 @@ export const friendsStyles = `
   box-shadow:none;
 }
 
-
 /* Clearly mark the active voice playback speed in both speed menus. */
 .private-recording-speed-menu{direction:rtl!important}
 .private-recording-speed-option{position:relative!important;text-align:right!important;padding-right:24px!important;padding-left:8px!important}
 .private-recording-speed-option::before{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;border-radius:50%;background:transparent;transform:translateY(-50%)}
 .private-recording-speed-option.is-selected::before{background:#20df62;box-shadow:0 0 0 1px #20df62}
 
-`;
+.private-chat-message-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#7c3aed;color:#fff;font-size:10px;font-weight:800;line-height:1;box-sizing:border-box;direction:ltr}
+.private-chat-options-menu [hidden]{display:none!important}
 
-.private-chat-message-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#7c3aed;color:#fff;font-size:10px;font-weight:800;line-height:1;box-sizing:border-box;direction:ltr}.private-chat-options-menu [hidden]{display:none!important}
+`;
