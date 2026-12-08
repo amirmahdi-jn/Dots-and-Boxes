@@ -415,6 +415,15 @@ function getPrivateAuthUserId() {
     return state.currentProfile?.user_id || state.currentProfile?.auth_user_id || state.currentProfile?.id || null;
 }
 
+function privateMessageSenderName(message) {
+    if (state.privateChatTarget?.isAdmin && message?.sender_id !== getPrivateAuthUserId()) {
+        return ADMIN_NAME;
+    }
+    return message?.sender_id === getPrivateAuthUserId()
+        ? "شما"
+        : (state.privateChatTarget?.username || "طرف مقابل");
+}
+
 async function getPrivateMediaUrl(path) {
     if (!path || !state.gameSupabase) return null;
     const cached = privateMediaUrlCache.get(path);
@@ -841,7 +850,7 @@ function createPrivateMessageBubble(message) {
     if (message.reply_to_id) {
         const replied = state.privateChatMessages.get(Number(message.reply_to_id));
         const quote = el("div", "private-message-reply-preview");
-        quote.append(el("strong", "", replied ? (replied.sender_id === getPrivateAuthUserId() ? "شما" : state.privateChatTarget?.username || "طرف مقابل") : "پاسخ به پیام"));
+        quote.append(el("strong", "", replied ? privateMessageSenderName(replied) : "پاسخ به پیام"));
         quote.append(el("span", "", privateMessagePreviewText(replied) || "پیام"));
         bubble.append(quote);
     }
