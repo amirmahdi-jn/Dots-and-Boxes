@@ -165,8 +165,18 @@ async function searchUser(query, panel, searchInput) {
         if (!content.contains(panel) || searchInput.value.trim() !== query) return;
         const list = panel.querySelector("#adminUsersList");
         list.replaceChildren();
-        if (result.users?.length) {
-            list.append(makeUserCard(result.users[0]));
+        const users = Array.isArray(result)
+            ? result
+            : Array.isArray(result?.users)
+                ? result.users
+                : Array.isArray(result?.data?.users)
+                    ? result.data.users
+                    : Array.isArray(result?.data)
+                        ? result.data
+                        : [];
+
+        if (users.length) {
+            list.append(makeUserCard(users[0]));
         } else {
             list.append(createElement("div", "admin-users-empty", "کاربری پیدا نشد."));
         }
@@ -181,9 +191,28 @@ async function loadUsers() {
     showMessage("در حال دریافت فهرست کاربران...");
     try {
         const result = await callAdmin("list");
-        allUsers = result.users || [];
-        renderUserList(allUsers, result.total || allUsers.length);
+
+        console.log("ADMIN USERS RESPONSE:", result);
+
+        const users = Array.isArray(result)
+            ? result
+            : Array.isArray(result?.users)
+                ? result.users
+                : Array.isArray(result?.data?.users)
+                    ? result.data.users
+                    : Array.isArray(result?.data)
+                        ? result.data
+                        : [];
+
+        allUsers = users;
+
+        const total = result?.total ??
+            result?.data?.total ??
+            users.length;
+
+        renderUserList(allUsers, total);
     } catch (error) {
+        console.error("ADMIN USERS LOAD ERROR:", error);
         showMessage(error.message || "دریافت فهرست کاربران انجام نشد.", true);
     }
 }
