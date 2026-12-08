@@ -301,4 +301,4 @@ export const friendsStyles = `
 
 `;
 
-friendsStyle.textContent += `.private-chat-message-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#7c3aed;color:#fff;font-size:10px;font-weight:800;line-height:1;box-sizing:border-box;direction:ltr}.private-chat-options-menu [hidden]{display:none!important}`;
+.private-chat-message-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#7c3aed;color:#fff;font-size:10px;font-weight:800;line-height:1;box-sizing:border-box;direction:ltr}.private-chat-options-menu [hidden]{display:none!important}
