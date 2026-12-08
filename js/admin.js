@@ -613,7 +613,7 @@ function renderReports() {
             const description = createElement("p", "admin-report-description", report.description || "توضیحی ثبت نشده است.");
             const date = createElement("time", "admin-report-date", formatReportDate(report.created_at));
             const actions = createElement("div", "admin-report-actions");
-            const view = createElement("button", "admin-report-view", "مشاهده کن");
+            const view = createElement("button", "admin-report-view", "مشاهده");
             view.type = "button";
             view.addEventListener("click", () => openReportChat(report));
             const review = createElement("button", "admin-report-review", "بررسی");
