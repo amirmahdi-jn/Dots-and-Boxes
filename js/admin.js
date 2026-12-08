@@ -38,7 +38,7 @@ function createElement(tag, className, text) {
 }
 
 async function callAdmin(action, payload = {}) {
-    const { data, error } = await supabaseClient.functions.invoke("admin-users", {
+    const { data, error } = await supabaseClient.functions.invoke("admin_users", {
         body: { action, ...payload }
     });
     if (error) {
