@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0}
+body{min-height:100dvh;background:radial-gradient(ellipse at 50% 70%,#2c5e95 0,#204d7e 38%,#153b64 72%,#102e4f 100%);color:#fff;font-family:"Vazirmatn",Tahoma,Arial,sans-serif}
+.admin-shell{width:100%;max-width:520px;height:100dvh;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.admin-header{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex:0 0 68px;min-height:68px;padding:5px 14px;background:#294fd0;box-shadow:0 3px 8px rgba(0,0,0,.24);direction:ltr}
+.admin-header h1{grid-column:2;grid-row:1;margin:0;color:#fff;text-align:center;direction:rtl;font-size:clamp(24px,6vw,30px);font-weight:900;white-space:nowrap;text-shadow:0 2px 2px rgba(0,0,0,.18)}
+.admin-back{grid-column:1;grid-row:1;justify-self:start;display:grid;place-items:center;width:46px;height:46px;padding:0;color:#fff;text-decoration:none;background:transparent;border:0;border-radius:0}
+.admin-back svg{display:block;width:43px;height:43px;stroke-width:3}
+.admin-header-spacer{grid-column:3;grid-row:1}
+.admin-content{flex:1 1 auto;min-height:0;overflow:auto;padding:16px 14px 20px}
+.admin-message{text-align:center;margin:32px auto;max-width:420px;padding:18px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(5,24,44,.35);font-size:15px;line-height:1.9}
+.admin-message.error{color:#ffd4d4}
+.admin-bottom-nav{flex:0 0 88px;min-height:88px;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;background:#080808;box-shadow:0 -3px 8px rgba(0,0,0,.28);padding:8px 10px;direction:rtl}
+.admin-nav-item{height:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.admin-nav-item svg{display:block;width:27px;height:27px;flex:0 0 27px;stroke:#fff}
+.admin-nav-item span{color:#f02d3a;font-size:14px;font-weight:800;line-height:1.4;white-space:nowrap}
+.admin-nav-item.active span{color:#ff5965}
+.admin-nav-item.active svg{filter:drop-shadow(0 0 3px rgba(255,255,255,.45))}
+.admin-users-panel{width:100%;max-width:480px;margin:0 auto}
+.admin-users-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}
+.admin-users-heading-text{flex:0 0 auto;min-width:0}
+.admin-users-heading h2{margin:0;color:#fff;font-size:19px;font-weight:900;line-height:1.5}
+.admin-users-count{display:block;margin-top:1px;color:rgba(255,255,255,.75);font-size:12px;font-weight:500}
+.admin-user-search-wrap{position:relative;flex:1 1 auto;min-width:0;max-width:260px}
+.admin-user-search{width:100%;height:46px;border:1px solid rgba(255,255,255,.55);border-radius:18px;padding:0 38px 0 40px;background:rgba(255,255,255,.96);color:#27364a;font:500 13px "Vazirmatn",Tahoma,sans-serif;outline:none;box-shadow:0 5px 16px rgba(8,27,51,.12);direction:rtl}
+.admin-user-search::placeholder{color:#9aa0aa}
+.admin-user-search:focus{border-color:#d7c6ff;box-shadow:0 0 0 3px rgba(210,185,255,.18)}
+.admin-search-icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#9b63ff;font-size:25px;line-height:1;pointer-events:none}
+.admin-users-list{display:flex;flex-direction:column;gap:11px}
+.admin-user-card{width:100%;min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 12px 7px 15px;border:1px solid rgba(255,255,255,.24);border-radius:17px;background:linear-gradient(105deg,#8950f4 0%,#a64ff1 55%,#c16df3 100%);box-shadow:0 5px 13px rgba(7,22,44,.2);color:#fff;font-family:inherit;text-align:initial;cursor:pointer;transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}
+.admin-user-card:active{transform:scale(.985);filter:brightness(1.06)}
+.admin-user-details{display:flex;align-items:center;gap:10px;min-width:0}
+.admin-user-avatar-wrap{position:relative;display:block;width:42px;height:42px;flex:0 0 42px}
+.admin-user-avatar{width:42px;height:42px;display:block;object-fit:cover;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:#d6d6d6}
+.admin-presence-dot{position:absolute;right:-1px;bottom:0;width:12px;height:12px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.admin-presence-dot.online{background:#20d66a}
+.admin-presence-dot.offline{background:#f04444}
+.admin-user-name{overflow:hidden;color:#fff;font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.admin-user-coins{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:58px;justify-content:flex-start;padding:6px 9px;border:1px solid rgba(255,255,255,.3);border-radius:13px;background:rgba(255,255,255,.13);direction:ltr}
+.admin-user-coins img{width:21px;height:21px;object-fit:contain}
+.admin-user-coins strong{color:#fff;font-size:13px;font-weight:900}
+.admin-users-empty,.admin-users-loading,.admin-users-error{width:100%;padding:28px 12px;text-align:center;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(8,31,56,.3);color:#fff;font-size:14px}
+.admin-users-error{color:#ffd1d1}
+.admin-user-modal-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,9,22,.68);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.admin-user-modal{position:relative;width:min(100%,390px);min-height:390px;max-height:min(86dvh,620px);display:flex;flex-direction:column;overflow:auto;padding:18px 16px 16px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:linear-gradient(145deg,#3476aa 0%,#286394 48%,#1d4e7a 100%);box-shadow:0 18px 55px rgba(0,0,0,.42);color:#fff}
+.admin-user-modal-close{position:absolute;top:12px;left:12px;width:34px;height:34px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#e53945;color:#fff;font:400 25px/1 Arial,sans-serif;cursor:pointer}
+.admin-user-modal-profile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 35px 17px}
+.admin-user-modal-avatar-wrap{position:relative;width:82px;height:82px}
+.admin-user-modal-avatar-wrap img{display:block;width:82px;height:82px;object-fit:cover;border:3px solid #fff;border-radius:50%;background:#d6d6d6}
+.admin-user-modal-avatar-wrap .admin-presence-dot{right:1px;bottom:2px;width:15px;height:15px;border-width:2px}
+.admin-user-modal-name{max-width:100%;overflow:hidden;color:#fff;font-size:17px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}
+.admin-user-online-label{padding:3px 14px;border-radius:20px;font-size:12px;font-weight:800}
+.admin-user-online-label.online{background:rgba(34,197,94,.2);color:#baffce}
+.admin-user-online-label.offline{background:rgba(239,68,68,.2);color:#ffd1d1}
+.admin-user-modal-blank{flex:1 1 auto;min-height:75px;margin:0 0 14px;border-top:1px solid rgba(255,255,255,.16)}
+.admin-account-status{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(8,36,64,.28)}
+.admin-account-status strong{color:#fff;font-size:13px;font-weight:800}
+.admin-account-toggle{min-width:102px;height:34px;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:3px 10px;border:0;border-radius:22px;color:#fff;font:800 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-account-toggle.enabled{background:#299f58}
+.admin-account-toggle.disabled{background:#d83c49}
+.admin-account-toggle:disabled{opacity:.6;cursor:wait}
+.admin-account-toggle-knob{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.admin-user-delete{width:100%;min-height:45px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;padding:8px 14px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(225,225,225,.92);color:#555;font:800 14px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-user-delete svg{width:20px;height:20px;flex:0 0 20px}
+.admin-user-delete:disabled{opacity:.55;cursor:wait}
+@media(max-width:390px){.admin-users-heading{gap:7px}.admin-users-heading h2{font-size:17px}.admin-user-search-wrap{max-width:220px}.admin-user-search{font-size:12px}.admin-user-card{min-height:53px}}
+@media(max-height:520px){.admin-header{flex-basis:58px;min-height:58px}.admin-bottom-nav{flex-basis:72px;min-height:72px}.admin-nav-item svg{width:23px;height:23px;flex-basis:23px}.admin-user-modal{min-height:330px}}
+
+.admin-user-search{-webkit-appearance:none;appearance:none;padding-left:14px}
+.admin-user-search::-webkit-search-cancel-button,.admin-user-search::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.admin-user-modal{min-height:0;gap:12px;padding:18px 16px 16px}
+.admin-user-modal-profile{padding:8px 35px 2px}
+.admin-user-modal-balance{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(8,36,64,.28);color:#fff}
+.admin-user-modal-balance span{font-size:13px;font-weight:700}
+.admin-user-modal-balance img{width:24px;height:24px;object-fit:contain}
+.admin-user-modal-balance strong{font-size:15px;font-weight:900;direction:ltr}
+.admin-user-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;direction:ltr}
+.admin-user-action{min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 4px;border:1px solid rgba(255,255,255,.28);border-radius:15px;background:rgba(255,255,255,.94);color:#111;font:800 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12);-webkit-tap-highlight-color:transparent}
+.admin-user-action svg{width:25px;height:25px;stroke-width:2.2}
+.admin-user-action.name svg{color:#9255df;stroke:#9255df}
+.admin-user-action.coins svg{color:#e5ad19;stroke:#e5ad19}
+.admin-user-action.photo svg{color:#2587e8;stroke:#2587e8}
+.admin-user-action:active{transform:scale(.97)}
+.admin-user-delete{min-height:42px;margin-top:0;background:#f1f1f1;color:#111}
+.admin-user-delete svg{color:#f59e0b;stroke:#f59e0b}
+.admin-action-overlay{position:fixed;inset:0;z-index:10010;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,8,20,.76);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.admin-action-modal{position:relative;width:min(100%,340px);max-height:min(84dvh,560px);overflow:auto;padding:16px;border:1px solid rgba(255,255,255,.28);border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f3f5fa 100%);box-shadow:0 18px 55px rgba(0,0,0,.42);color:#202938;font-family:"Vazirmatn",Tahoma,sans-serif}
+.admin-action-modal-header{position:relative;display:flex;align-items:center;justify-content:center;min-height:34px;margin-bottom:14px}
+.admin-action-modal-header h3{margin:0;padding:0 38px;color:#1c2635;text-align:center;font-size:16px;font-weight:900}
+.admin-action-close{position:absolute;left:0;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#e53945;color:#fff;font:400 24px/1 Arial,sans-serif;cursor:pointer}
+.admin-action-form{display:flex;flex-direction:column;gap:9px}
+.admin-field-label{margin-top:3px;color:#343d4c;font-size:12px;font-weight:800}
+.admin-action-input{width:100%;height:45px;padding:0 12px;border:1px solid #d5dbe5;border-radius:12px;outline:none;background:#fff;color:#1e293b;font:500 14px "Vazirmatn",Tahoma,sans-serif;direction:rtl}
+.admin-action-input:focus{border-color:#8a63d2;box-shadow:0 0 0 3px rgba(138,99,210,.13)}
+.admin-action-input[readonly]{background:#edf0f5;color:#687386}
+.admin-action-submit{width:100%;min-height:44px;margin-top:7px;padding:9px 14px;border:0;border-radius:12px;background:linear-gradient(100deg,#6253d8,#8753d9);color:#fff;font:800 14px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-action-submit:disabled,.admin-photo-choose:disabled{opacity:.55;cursor:wait}
+.admin-action-message{margin-top:10px;padding:9px 11px;border-radius:10px;background:#e8f5ed;color:#237544;text-align:center;font-size:12px;line-height:1.8}
+.admin-action-message.error{background:#fdeaea;color:#b4232d}
+.admin-coin-balance{display:flex;flex-direction:column;align-items:center;gap:5px;margin-bottom:14px;padding:12px;border-radius:14px;background:#fff3d4;color:#79540b}
+.admin-coin-balance span{font-size:12px;font-weight:700}
+.admin-coin-balance strong{display:flex;align-items:center;gap:7px;color:#9a6b08;font-size:22px;font-weight:900;direction:ltr}
+.admin-coin-balance img{width:29px;height:29px;object-fit:contain}
+.admin-coin-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.admin-coin-mode{min-height:54px;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 5px;border:1px solid #dce2eb;border-radius:12px;background:#fff;color:#333;font:800 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-coin-mode-icon{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#edf0f3;font:700 19px/1 Arial,sans-serif}
+.admin-coin-mode.add.selected{border-color:#42a86b;background:#e8f6ed;color:#217c45}
+.admin-coin-mode.subtract.selected{border-color:#dc6666;background:#fff0f0;color:#bd3535}
+.admin-coin-mode.add.selected .admin-coin-mode-icon{background:#c9eed6}
+.admin-coin-mode.subtract.selected .admin-coin-mode-icon{background:#f8d4d4}
+.admin-photo-preview-wrap{display:flex;justify-content:center;margin:2px 0 13px}
+.admin-photo-preview{width:104px;height:104px;object-fit:cover;border:4px solid #fff;border-radius:50%;background:#e4e8ef;box-shadow:0 3px 14px rgba(25,40,65,.16)}
+.admin-photo-choose{width:100%;min-height:43px;padding:8px 12px;border:1px solid #cbd6e6;border-radius:12px;background:#eaf2ff;color:#2367b5;font:800 13px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-photo-note{margin:9px 0 2px;color:#778196;text-align:center;font-size:11px}
+.admin-delete-message{margin:5px 0 16px;color:#424b59;text-align:center;font-size:13px;line-height:2}
+.admin-delete-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-delete-cancel,.admin-delete-confirm{min-height:42px;border:0;border-radius:11px;font:800 13px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-delete-cancel{background:#dc4545;color:#fff}
+.admin-delete-confirm{background:#269b58;color:#fff}
+.admin-delete-confirm:disabled{opacity:.55;cursor:wait}
+@media(max-width:360px){.admin-user-actions{gap:6px}.admin-user-action{font-size:11px;min-height:76px}.admin-user-modal{padding:15px 12px}}
+
+.admin-user-action-coin-icon{width:27px;height:27px;object-fit:contain}
+
+
+.admin-reports-panel{width:100%;max-width:480px;height:100%;min-height:0;margin:0 auto;display:flex;flex-direction:column}
+.admin-report-tabs{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid rgba(255,255,255,.4);background:transparent}
+.admin-report-tab{min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border:1px solid rgba(255,255,255,.28);border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-family:inherit;cursor:pointer}
+.admin-report-tab svg{width:24px;height:24px;stroke:currentColor}
+.admin-report-tab.players svg{color:#25d366;stroke:#25d366}
+.admin-report-tab.private svg{color:#f2c230;stroke:#f2c230}
+.admin-report-tab-title{font-size:12px;font-weight:800;color:#171717;white-space:nowrap}
+.admin-report-tab strong{display:flex;align-items:center;gap:3px;font-size:16px;font-weight:900}
+.admin-report-tab-count{color:#ff334b}
+.admin-report-tab-count-label{color:#fff}
+.admin-report-tab.active{border:2px solid #a855f7;background:rgba(126,58,190,.25);box-shadow:0 0 0 2px rgba(168,85,247,.16)}
+.admin-report-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:0 2px 4px}
+.admin-report-card{display:flex;flex-direction:column;gap:9px;padding:14px;border:1px solid rgba(255,255,255,.3);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,244,250,.97));box-shadow:0 7px 18px rgba(0,0,0,.14);color:#202938}
+.admin-report-status{align-self:flex-end;width:fit-content;padding:4px 11px;text-align:left;direction:ltr;border-radius:20px;background:#fff0d4;color:#a76500;font-size:11px;font-weight:800}
+.admin-report-type{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#253247;font-size:13px;line-height:1.8}
+.admin-report-type strong,.admin-report-person strong,.admin-report-description-title{font-weight:900;color:#202938}
+.admin-report-person{display:flex;align-items:center;gap:6px;color:#39465a;font-size:12px;line-height:1.8}
+.admin-report-description-title{font-size:12px}
+.admin-report-description{margin:-5px 0 0;padding:10px 11px;border-radius:11px;background:#edf1f6;color:#38465a;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-report-date{color:#7b8797;font-size:10px;text-align:left;direction:ltr}
+.admin-report-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:3px}
+.admin-report-actions button{min-height:42px;border:0;border-radius:11px;font:800 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-report-view{background:#e8f0fe;color:#2865b5}
+.admin-report-review{background:#e8f5e9;color:#26964b}
+.admin-report-actions button:disabled{opacity:.55;cursor:wait}
+.admin-report-empty{padding:26px 12px;border:1px solid rgba(255,255,255,.22);border-radius:15px;background:rgba(8,31,56,.3);color:#fff;text-align:center;font-size:13px}
+.admin-report-chat-overlay{position:fixed;inset:0;z-index:11000;display:flex;align-items:center;justify-content:center;padding:15px;background:rgba(0,8,20,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.admin-report-chat-modal{width:min(100%,440px);height:min(88dvh,720px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.3);border-radius:20px;background:#f4f6fa;box-shadow:0 18px 55px rgba(0,0,0,.45);color:#202938}
+.admin-report-chat-header{position:relative;flex:0 0 58px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;padding:7px 10px;background:#294fd0;color:#fff;direction:ltr}
+.admin-report-chat-header h3{grid-column:2;margin:0;color:#fff;text-align:center;direction:rtl;font-size:16px;font-weight:900}
+.admin-report-chat-close{grid-column:1;grid-row:1;width:34px;height:34px;border:0;border-radius:50%;background:#e53945;color:#fff;font:400 25px/1 Arial,sans-serif;cursor:pointer}
+.admin-report-chat-header-space{grid-column:3;grid-row:1}
+.admin-report-chat-messages{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:15px 12px;overscroll-behavior:contain}
+.admin-report-chat-row{display:flex;width:100%}
+.admin-report-chat-row.reporter{justify-content:flex-start}
+.admin-report-chat-row.reported{justify-content:flex-end}
+.admin-report-chat-bubble-wrap{max-width:84%;display:flex;flex-direction:column;gap:5px}
+.admin-report-chat-sender{color:#35445a;font-size:12px;font-weight:900}
+.admin-report-chat-row.reported .admin-report-chat-sender,.admin-report-chat-row.reported .admin-report-chat-time{text-align:right}
+.admin-report-chat-bubble{max-width:100%;padding:10px 12px;border-radius:14px;background:#e5e9f0;color:#253247;font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-report-chat-row.reported .admin-report-chat-bubble{background:#dceaff;color:#244c7b}
+.admin-report-chat-bubble img{display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:9px}
+.admin-report-chat-bubble audio{display:block;max-width:100%}
+.admin-report-chat-download{display:block;margin-top:8px;padding:7px 12px;border:0;border-radius:8px;background:#2865b5;color:#fff;font:700 11px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-report-chat-download:disabled{opacity:.55;cursor:wait}
+.admin-report-chat-media-error{display:block;color:#b4232d;font-size:11px}
+.admin-report-chat-time{color:#8a94a3;font-size:9px;direction:ltr}
+.admin-report-chat-loading,.admin-report-chat-empty,.admin-report-chat-error{margin:auto;color:#6b7280;text-align:center;font-size:13px}
+.admin-report-chat-error{color:#b4232d}
+@media(max-width:360px){.admin-report-tab-title{font-size:11px}.admin-report-card{padding:12px}.admin-report-chat-modal{height:90dvh}}
+
+.admin-users-heading-text{text-align:center}
+.admin-users-heading h2{color:#242424}
+.admin-users-count{color:#39df79;text-align:center;font-size:14px;font-weight:900}
+.admin-user-search-wrap{position:relative}
+.admin-search-clear{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:27px;height:27px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:#e32636;font:700 25px/1 Arial,sans-serif;cursor:pointer}
+.admin-search-clear[hidden]{display:none}
+.admin-user-search{padding-left:42px}
+.admin-user-delete svg{color:#ff69b4;stroke:#ff69b4}
+
+.admin-messages-panel{width:100%;max-width:480px;height:100%;min-height:0;margin:0 auto;display:flex;flex-direction:column}
+.admin-message-tabs{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid rgba(255,255,255,.4);background:transparent}
+.admin-message-tab{min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border:1px solid rgba(255,255,255,.25);border-radius:16px;background:transparent;color:#171717;font-family:inherit;font-weight:900;cursor:pointer}
+.admin-message-tab svg{width:27px;height:27px;stroke:currentColor}
+.admin-message-tab.admin svg{color:#25d366;stroke:#25d366}
+.admin-message-tab.users svg{color:#f2c230;stroke:#f2c230}
+.admin-message-tab.active{border:2px solid #a855f7;background:rgba(126,58,190,.18)}
+.admin-message-tab span{font-size:13px;color:#171717}
+.admin-message-search-wrap{position:relative;display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.admin-message-search{width:100%;min-height:43px;padding:10px 13px;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:#fff;color:#202938;font:12px "Vazirmatn",Tahoma,sans-serif;outline:none}
+.admin-message-search-results{display:flex;flex-direction:column;gap:5px}
+.admin-message-search-status{padding:8px 10px;color:#fff;text-align:center;font-size:11px}
+.admin-message-search-status.error{color:#ffd1d1}
+.admin-message-search-user{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:#fff;color:#202938;text-align:right;font:12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-message-search-user img{width:36px;height:36px;flex:0 0 36px;object-fit:cover;border-radius:50%}
+.admin-message-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding-bottom:5px}
+.admin-message-conversation{width:100%;min-height:72px;display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.24);border-radius:15px;background:rgba(255,255,255,.96);color:#202938;text-align:right;font-family:inherit;cursor:pointer}
+.admin-message-avatar{width:48px;height:48px;flex:0 0 48px;object-fit:cover;border:2px solid #fff;border-radius:50%;background:#e5e7eb}
+.admin-message-details{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.admin-message-username{overflow:hidden;color:#171717;font-size:13px;font-weight:900;text-overflow:ellipsis;white-space:nowrap}
+.admin-message-preview{overflow:hidden;color:#697386;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.admin-message-meta{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.admin-message-date{color:#87909e;font-size:9px;direction:ltr}
+.admin-message-unread{display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:7px;background:#fff;color:#161616;font-size:9px;white-space:nowrap}
+.admin-message-unread strong{color:#e33143;font-size:11px}
+.admin-message-empty{margin:auto;padding:25px 12px;color:#fff;text-align:center;font-size:13px;line-height:1.9}
+.admin-message-empty.error{color:#ffd1d1}
+.admin-direct-chat-overlay{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:0;background:rgba(0,8,20,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.admin-direct-chat-modal{width:min(100%,520px);height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#f4f6fa;color:#202938}
+.admin-direct-chat-header{flex:0 0 66px;display:flex;align-items:center;gap:12px;padding:8px 13px;background:#294fd0;color:#fff}
+.admin-direct-chat-back{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.admin-direct-chat-back svg{display:block;width:24px;height:24px}
+.admin-direct-chat-profile{display:flex;align-items:center;gap:9px;min-width:0}
+.admin-direct-chat-profile img{width:43px;height:43px;object-fit:cover;border:2px solid #fff;border-radius:50%;background:#ddd}
+.admin-direct-chat-identity{display:flex;flex-direction:column;gap:2px}
+.admin-direct-chat-identity strong{color:#fff;font-size:14px}
+.admin-direct-chat-identity small{color:#d7e8ff;font-size:10px}
+.admin-direct-chat-messages{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:15px 12px;background:#edf1f6;overscroll-behavior:contain}
+.admin-direct-message-row{width:100%;display:flex;direction:ltr}
+.admin-direct-message-row.mine{justify-content:flex-end}
+.admin-direct-message-row.theirs{justify-content:flex-start}
+.admin-direct-message-bubble{max-width:84%;padding:9px 11px;border-radius:14px;background:#fff;color:#263447;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.admin-direct-message-row.mine .admin-direct-message-bubble{background:#d7f6df;color:#17452a}
+.admin-direct-message-bubble img{display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:9px;cursor:zoom-in}
+.admin-direct-message-bubble audio{display:block;width:min(250px,65vw);max-width:100%}
+.admin-direct-message-save{display:inline-block;margin-top:7px;color:#1769aa;font-size:10px;text-decoration:underline}
+.admin-direct-message-time{display:block;margin-top:4px;color:#8993a2;font-size:9px;direction:ltr;text-align:left}
+.admin-direct-chat-compose{flex:0 0 auto;display:flex;flex-direction:row;direction:ltr;align-items:flex-end;gap:8px;padding:10px 11px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #dce2ea;background:#fff}
+.admin-direct-chat-compose textarea{direction:rtl;text-align:right;flex:1;min-width:0;max-height:110px;resize:vertical;padding:10px 12px;border:1px solid #d4dbe5;border-radius:13px;background:#f8fafc;color:#202938;font:12px/1.7 "Vazirmatn",Tahoma,sans-serif;outline:none}
+.admin-direct-chat-send{flex:0 0 auto;min-width:64px;height:42px;border:0;border-radius:12px;background:#269b58;color:#fff;font:800 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.admin-direct-chat-send:disabled{opacity:.55;cursor:wait}
+.admin-message-send-error{flex:0 0 auto;padding:5px 10px;color:#b4232d;font-size:11px;text-align:center}
