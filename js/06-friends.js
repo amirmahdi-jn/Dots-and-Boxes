@@ -1881,7 +1881,7 @@ async function refreshPrivateUnreadCounts(render = true) {
         return;
     }
     const counts = new Map((data || []).map(row => [row.friend_id, Number(row.unread_count || 0)]));
-    state.privateAdminUnreadCount = counts.get(ADMIN_ID) || counts.get(ADMIN_USER_ID) || 0;
+    state.privateAdminUnreadCount = counts.get(ADMIN_ID) || 0;
     if (state.privateChatTarget?.isAdmin) updateAdminUnreadBadgeCount(state.privateAdminUnreadCount);
     state.friendList = state.friendList.map(friend => ({
         ...friend,
