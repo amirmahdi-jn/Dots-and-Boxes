@@ -1,0 +1,218 @@
+
+@media (max-height: 700px) {
+}
+
+@media (max-width: 390px) {
+}
+
+@media (max-height: 700px) {
+}
+
+.shop-header {
+  flex: 0 0 58px;
+  min-height: 58px;
+  padding: max(4px, env(safe-area-inset-top)) 12px 4px;
+}
+
+.shop-back,
+.shop-back svg {
+  width: 40px;
+  height: 40px;
+}
+
+.shop-wallet {
+  min-width: 98px;
+  gap: 5px;
+  padding: 2px 6px;
+  font-size: 19px;
+}
+
+.shop-wallet-coin {
+  width: 25px;
+  height: 25px;
+  flex-basis: 25px;
+}
+
+@media (max-width: 390px) {
+}
+
+@media (max-height: 620px) {
+  .shop-header {
+    flex-basis: 52px;
+    min-height: 52px;
+  }
+
+  .shop-back,
+  .shop-back svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .shop-wallet {
+    min-width: 90px;
+    font-size: 17px;
+  }
+
+  .shop-wallet-coin {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+  }
+}
+
+/* Match-found layout: guest left, host right, and clear entry-fee counters. */
+.matchmaking-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.5vh, 20px);
+  min-width: 62px;
+}
+.matchmaking-pot,
+.matchmaking-stake {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(160deg, #173b2a, #071b14);
+  box-shadow: 0 5px 14px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14);
+  text-align: center;
+}
+.matchmaking-stake {
+  width: 100%;
+  min-height: 58px;
+  padding: 5px 4px;
+  border-color: rgba(255,255,255,.7);
+  border-radius: 0 0 20px 20px;
+  background: linear-gradient(160deg, #174a30, #0b2419);
+}
+.matchmaking-pot {
+  min-width: 82px;
+  min-height: 76px;
+  padding: 7px 10px;
+  border-color: #f4d36a;
+  background: linear-gradient(160deg, #785315, #352307);
+}
+.matchmaking-stake span,
+.matchmaking-pot span,
+.matchmaking-stake small,
+.matchmaking-pot small {
+  font-size: clamp(9px, 2.5vw, 12px);
+  font-weight: 800;
+  opacity: .9;
+}
+.matchmaking-stake strong,
+.matchmaking-pot strong {
+  display: block;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #ffe28a !important;
+  background: transparent !important;
+  font-size: clamp(17px, 4vw, 23px) !important;
+  line-height: 1.15;
+  direction: rtl;
+}
+.matchmaking-countdown {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #6be78b;
+  border-radius: 12px;
+  color: #fff;
+  background: #123b25;
+  font-size: 23px;
+  font-weight: 1000;
+  box-shadow: 0 0 16px rgba(68,225,112,.25);
+}
+.matchmaking-center [hidden],
+.matchmaking-stake[hidden],
+.matchmaking-pot[hidden],
+.matchmaking-countdown[hidden] { display: none !important; }
+.matchmaking-player { align-self: center; }
+.matchmaking-player .matchmaking-stake { flex: 0 0 auto; }
+.matchmaking-bottom button:disabled { opacity: .55; }
+@media (max-width: 390px) {
+  .matchmaking-versus { gap: 7px !important; }
+  .matchmaking-player { width: min(100%, 160px) !important; }
+  .matchmaking-center { min-width: 48px; }
+  .matchmaking-pot { min-width: 64px; min-height: 66px; padding: 5px; }
+  .matchmaking-stake { min-height: 52px; }
+}
+
+#cancelMatchmakingButton:disabled {
+    background: #20a653 !important;
+    color: #fff !important;
+    border-color: #20a653 !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+#chatExpandButton,
+#chatExpandedScreen #chatExpandButton {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+#chatExpandButton svg,
+#chatExpandedScreen #chatExpandButton svg {
+    width: 27px !important;
+    height: 27px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 390px) {
+}
+
+
+.chat-expand-button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+}
+
+.chat-expand-button .chat-expand-arrow-up,
+.chat-expand-button .chat-expand-arrow-down {
+  display: block;
+  height: 15px;
+  color: #00e9dc;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 15px;
+}
+
+@media (max-width: 390px) {
+}
+
+@media (max-height: 620px) {
+}
+
+@media (max-width: 390px) {
+}
+
+@media (max-height: 620px) {
+}
+
+@media (max-width: 390px) {
+}
+
+@media (max-height: 620px) {
+}
